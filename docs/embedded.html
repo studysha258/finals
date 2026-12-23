@@ -1,0 +1,961 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嵌入式 · 期末知识清单 | 必考七章</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:88px}
+body{--ink:#193332;--muted:#5a706e;--green:#00665a;--soft:#e5f5ef;--line:#dce6e3;--bg:#f4f7f6;--gold:#955609;margin:0;color:var(--ink);background:var(--bg);font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}h1,h2,h3,h4{line-height:1.42}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #e3ac4b;outline-offset:3px}
+[hidden]{display:none!important}
+svg.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1180px,92%);margin:auto}
+.top{position:sticky;top:0;z-index:20;background:#fffffff7;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.bar{height:69px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;color:var(--ink)}
+.brand small{font-size:14px;font-weight:500;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:9px}
+.bar nav{display:flex;align-items:center;gap:34px;margin-right:6%;height:100%}
+.bar nav a{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;position:relative}
+.bar nav a.on{color:var(--green)}
+.bar nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--green)}
+.print-slot{width:110px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:#a9c7bf;color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:#00564c;color:#fff}
+.btn.full{width:100%;justify-content:center}
+.hero{position:relative;overflow:hidden;border-radius:19px;margin:24px auto 22px;padding:26px 34px;min-height:182px;background:linear-gradient(108deg,#e6f5ee,#ecf8f0 47%,#d3eee3);border:1px solid #cfe7dc;display:flex;align-items:center}
+.cover{position:relative;z-index:1;max-width:640px}
+.eyebrow{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1.4px;color:#237a68;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:#319e83}
+.hero h1{font-size:32px;color:#103d35;margin:6px 0;letter-spacing:.3px}
+.hero p{color:#41665e;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:#3e625c}
+.meta b{font-size:15px;color:#114f43;margin-right:4px}
+.hero svg.art{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:98%;max-width:46%}
+.split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.split aside{position:sticky;top:87px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin}
+.rail{display:grid;gap:14px}
+.box,.card,.question{border:1px solid var(--line);background:#fff;border-radius:15px}
+.progress,.catalog{padding:16px 18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.progress b{font-size:14px}
+.progress strong{font:700 21px/1.2 Consolas;color:var(--green)}
+.track{height:7px;border-radius:8px;background:#e7efec;margin:12px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#19987c,#53b78c);border-radius:inherit;transition:width .2s}
+#progressText,.hint,.muted,.count,.mini{color:var(--muted);font-size:13px}
+.railname{font-size:13px;letter-spacing:1px;color:#617875;font-weight:600;padding:0 8px 8px}
+.chbtn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px;border-radius:9px;font-size:14px;font-weight:550;margin:2px 0}
+.chbtn i{font:600 14px Consolas;color:#66827a;min-width:22px;font-style:normal}
+.chbtn .count{margin-left:auto;font:13px Consolas}
+.chbtn:hover{background:#f3f8f6}
+.chbtn.on{background:var(--soft);color:var(--green)}
+.chbtn.on i,.chbtn.on .count{color:var(--green)}
+.sideActions{display:flex;gap:9px}
+.sideActions .btn{flex:1;justify-content:center;padding-inline:5px}
+.searchline{display:flex;gap:10px}
+.search{flex:1;display:flex;align-items:center;gap:9px;height:43px;padding:0 13px;border:1px solid #d7e3df;border-radius:10px;background:#fff;color:#648078}
+.search:focus-within{border-color:#357a6b}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0 18px}
+.group{display:flex;gap:3px;background:#e6eeeb;border-radius:10px;padding:3px}
+.group button,#tags button{font-size:14px;color:#45645d;padding:5px 14px;border-radius:8px;white-space:nowrap}
+.group button.on,#tags button.on{background:#fff;color:var(--green);box-shadow:0 1px 3px #16332e14}
+#tags{display:flex;gap:3px;background:#e6eeeb;border-radius:10px;padding:3px;flex-wrap:wrap}
+.caprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.caprow h2{font-size:22px;display:flex;align-items:baseline;gap:9px}
+.caprow h2 span{color:var(--green);font:600 16px Consolas}
+.caprow .mini{margin-left:4px}
+.subcap{color:var(--muted);font-size:14px;margin:3px 0 16px}
+.card{margin-bottom:12px;overflow:hidden}
+.card:hover{border-color:#c8ded6}
+.topicTop{display:flex;align-items:flex-start;gap:12px;padding:15px 16px}
+.check{width:22px;height:22px;margin-top:3px;border:1.6px solid #b9cfc8;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.check.yes{background:var(--green);border-color:var(--green)}
+.topic{flex:1;text-align:left;display:block}
+.topicTitle{display:block;font-size:16px;font-weight:700;line-height:1.55}
+.lead{display:block;color:var(--muted);font-size:13.5px;font-weight:400;margin-top:3px}
+.star,.fold{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#a9bcb7;flex:none;margin-top:1px}
+.star:hover,.fold:hover{background:#f1f7f4;color:var(--green)}
+.star.yes{color:#d69b2a}.star.yes svg{fill:currentColor}
+.fold svg{transition:transform .18s}
+.card.open .fold svg{transform:rotate(180deg)}
+.detail{padding:0 18px 16px 50px}
+.pill{display:inline-block;font:600 11.5px/1.65 "Microsoft YaHei";padding:0 7px;border-radius:5px;margin-left:7px;vertical-align:1px;background:#e9f4ef;color:#11695b;border:1px solid #cfe5db}
+.pill.dim{background:#f3f1e8;color:#8a7a52;border-color:#e5dfc9}
+.prose{font-size:14.5px;line-height:1.8}
+.prose p{margin:8px 0}
+.prose b,.prose strong{color:#124f45}
+.prose ul,.prose ol{margin:8px 0;padding-left:22px}
+.prose li{margin:3px 0}
+.prose code{font:13px Consolas,monospace;background:#eef5f2;border-radius:4px;padding:1px 5px;color:#0a5b4e}
+.prose pre{background:#12352f;color:#e6f6ef;border-radius:10px;padding:13px 15px;overflow:auto;font:12.5px/1.7 Consolas,"Cascadia Mono",monospace;margin:10px 0}
+.prose pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.tbl{overflow:auto;margin:10px 0}
+.prose table{border-collapse:collapse;width:100%;min-width:430px;font-size:13.5px}
+.prose th{background:#eaf3ef;text-align:left;font-weight:650;padding:8px 10px;border:1px solid #d7e5df;white-space:nowrap;color:#0f574b}
+.prose td{padding:8px 10px;border:1px solid #e2ebe7;vertical-align:top}
+.prose tr:nth-child(even) td{background:#fbfdfc}
+.tip,.warn{border-radius:9px;padding:10px 14px;margin:10px 0;font-size:13.5px;background:#eff8f3;border-left:3px solid #3fa07f;color:#28554b}
+.warn{background:#fdf5e6;border-left-color:#d69b2a;color:#7a5310}
+.quickfig{margin:12px 0}
+.figlabel{font-size:12.5px;color:#496c62;margin-bottom:5px}
+.blocks{display:flex;gap:3px;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.blocks div{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 4px;font-size:12.5px;font-weight:600;text-align:center;background:#dcf2ec;color:#275e53;line-height:1.5}
+.blocks .fill{background:#197a68;color:#fff}
+.blocks .waste{background:repeating-linear-gradient(-50deg,#ffdfa0,#ffdfa0 5px,#ffe9bd 5px,#ffe9bd 10px);color:#885400}
+.blocks .edge{background:#e5effa;color:#37648c}
+.blocks .grey{background:#e6efed;color:#506965}
+.toLab{display:flex;gap:6px;align-items:center;width:fit-content;max-width:100%;line-height:1.55;margin:9px 0 3px;padding:7px 11px;background:#e3f5ed;border:1px solid #c3e4d6;color:#065f52;border-radius:8px;font-size:14px;font-weight:600;text-align:left}
+.toLab:hover{text-decoration:underline}
+.self{margin-top:12px;background:#f4faf7;border:1px solid #dcebe4;border-radius:11px;padding:12px 15px}
+.self>p{font-size:14px;margin:0}
+.self .idnum{font:700 11.5px/1 Consolas;color:#237a68;letter-spacing:1px;margin-right:8px}
+.self summary{font-size:13px;color:var(--green);font-weight:600;cursor:pointer;width:fit-content;list-style:none;margin-top:7px}
+.self summary::-webkit-details-marker{display:none}
+.self summary::before{content:"▸ ";font-size:11px}
+.self details[open] summary::before{content:"▾ "}
+.self .prose{margin-top:9px;font-size:14px}
+.labnav{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 18px}
+.labnav button{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 18px;font-weight:600;font-size:14px}
+.labnav button.on{background:var(--green);border-color:var(--green);color:#fff}
+.demo{padding:24px 30px;max-width:1010px;margin:auto}
+.demo h2{font-size:24px;margin:6px 0}
+.demo .subcap{margin:4px 0 16px}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.pane{border:1px solid #dcebe4;border-radius:12px;padding:16px 18px;background:#f6faf8}
+.pane h3{font-size:15px;margin-bottom:10px;color:#0d5b4d}
+.field{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;font-size:13.5px;color:#4b6663}
+.field input,.field select{width:138px;border:1px solid #bcd1ca;border-radius:8px;padding:6px 9px;font:14px Consolas;background:#fff;color:var(--ink)}
+.formula{font:13px/1.95 Consolas,monospace;color:#4a6a63;margin-top:10px;word-break:break-all}
+.big{font:700 28px/1.25 Consolas;color:var(--green);word-break:break-all}
+.big small{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px;font-family:"Microsoft YaHei"}
+.stepper{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0}
+.stepper input[type=range]{flex:1;max-width:400px;accent-color:var(--green)}
+.stepper span{font:14px Consolas;white-space:nowrap}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.lane{border:1px solid #cfe4dc;border-radius:10px;padding:10px;background:#fff;text-align:center}
+.lane b{display:block;font:700 19px/1.35 Consolas;color:var(--green)}
+.lane small{color:var(--muted);font-size:12px}
+.lane.on{border-color:var(--green);box-shadow:0 0 0 2px #00665a22}
+.vec{display:flex;gap:5px;justify-content:center;margin:10px 0}
+.vec i{flex:1;max-width:110px;border:1px solid #cfe4dc;border-radius:8px;padding:8px 4px;text-align:center;font:600 14px Consolas;font-style:normal;background:#fff;color:#4d6f66}
+.vec i.hit{background:#197a68;color:#fff;border-color:#197a68}
+.summary{border-radius:12px;padding:14px 18px;background:#eaf7ef;color:#28554b;margin-top:14px}
+.summary strong{font-size:18px;color:#005d4e;display:block}
+.summary p{font-size:13.5px;margin-top:4px}
+.mgrid{display:grid;gap:3px;margin:12px auto;width:fit-content}
+.mcell{width:38px;height:33px;display:flex;align-items:center;justify-content:center;border:1px solid #d9e8e2;border-radius:5px;background:#fff;font:12px Consolas;color:#5d7a73}
+.mcell.a{border-color:#9ed3bd;background:#e8f7f0;color:#11695b}
+.mcell.b{border-color:#dcd3bb;background:#fbf7ea;color:#7d6622}
+.mcell.hi{background:#197a68;color:#fff;border-color:#197a68}
+.mcell.hi2{background:#c07a1c;color:#fff;border-color:#c07a1c}
+.mcell.dim{opacity:.35}
+.matwrap{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.matname{text-align:center;font:600 12.5px Consolas;color:#496c62;margin-bottom:5px}
+.notice{background:#fdf8ec;border:1px solid #ecd9b4;border-radius:10px;padding:11px 15px;font-size:13.5px;color:#7a5a1c;margin-bottom:16px}
+.part h2{font-size:19px;margin:24px 0 10px}
+.question{padding:16px 20px;margin-bottom:12px}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;line-height:1.8}
+.qhead .idnum{font:700 15px/1.8 Consolas;color:#237a68}
+.qhead b{font-weight:600}
+.blank{width:min(100%,380px);border:1px solid #bcd1ca;border-radius:8px;padding:8px 10px;font:14px Consolas;background:#fff;color:var(--ink)}
+textarea{width:100%;border:1px solid #bcd1ca;border-radius:8px;padding:9px 11px;font:14px/1.7 inherit;background:#fff;resize:vertical;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opts label{display:flex;gap:8px;align-items:baseline;padding:9px 11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:14px}
+.opts label:has(:checked){background:var(--soft);border-color:#6ca998}
+.opts input{accent-color:var(--green)}
+.reviewline{display:flex;gap:16px;align-items:center;margin-top:10px;font-size:13.5px}
+.textbtn{font-size:13.5px;color:var(--green);font-weight:600}
+.textbtn:hover{text-decoration:underline}
+.analysis{border-top:1px solid #c7ded8;background:#f0f8f4;border-radius:8px;padding:11px 14px;margin-top:12px;font-size:14px}
+.analysis>b{color:var(--green)}
+.analysis ol,.analysis ul{margin:6px 0;padding-left:20px}
+.examRail{padding:18px 20px}
+.examRail .row+.row{margin:14px 0}
+.examRail .row .btn{flex:1;padding:6px}
+.examRail .hint{margin:12px 0}
+.examRail #clear{font-size:13px;color:#6b706b}
+.examRail .chbtn{border-bottom:1px solid var(--line);border-radius:0}
+.examRail .chbtn:hover{background:#eaf4f0}
+#clock{font:bold 23px Consolas;color:var(--green)}
+#paperNav{margin:14px 0}
+#jump{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+#jump button{font:13px Consolas;padding:5px;border:1px solid #edd7b6;border-radius:6px;color:#905107;background:#fff5e6;cursor:pointer}
+.part>.row{margin:20px 0 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.right{color:var(--green)}.wrong{color:var(--gold)}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:24px 0 40px;margin-top:18px;border-top:1px solid var(--line)}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.backtop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px #16332e22;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--green);z-index:15}
+@media(max-width:1050px){.wrap{width:94%}.split{grid-template-columns:210px minmax(0,1fr);gap:16px}.bar nav{gap:20px}.hero{padding-inline:26px}.calcgrid{grid-template-columns:1fr}}
+@media(max-width:860px){.split{display:block}.split aside{position:static;max-height:none;margin-bottom:14px}.rail{grid-template-columns:1fr auto;align-items:center;gap:10px}.rail .catalog{grid-area:2/1/3/3;padding:6px}.railname{display:none}#chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.chbtn{margin:0;padding:8px}.rail .progress{padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}.progress .track{margin:auto 0}.progress strong{font-size:16px}#progressText{display:none}.sideActions{grid-column:1/3}.hero{min-height:150px;padding:17px 22px;margin:14px 0}.hero h1{font-size:27px}.hero svg.art{right:-28px;max-width:42%}.detail{padding-left:22px}.brand small{display:none}}
+@media(max-width:660px){html{scroll-padding-top:104px}.print-slot{display:none}#chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog .chbtn{padding:7px 4px;gap:4px;font-size:12.5px}.chbtn i{font-size:12px}.chbtn .count{font-size:11px}.bar{height:auto;flex-wrap:wrap;padding-top:9px;gap:5px}.brand{font-size:17px}.bar nav{order:3;width:100%;height:42px;gap:3px}.bar nav a{flex:1;justify-content:center;font-size:14px}.bar>.btn{padding:5px 9px;font-size:13px}.hero h1{font-size:clamp(19px,5.6vw,24px)}.hero svg.art{display:none}.cover{max-width:100%}.hero .meta{gap:4px 10px}.searchline{flex-wrap:wrap;gap:7px}.search{flex:1 0 100%;height:39px}.searchline .btn{flex:1;height:34px;justify-content:center}.filters{gap:8px}.group,#tags{flex:1 0 100%}.group button,#tags button{flex:1}.topicTop{gap:8px;padding:12px 10px}.topicTitle{font-size:15px}.detail{padding:0 12px 14px}.opts{grid-template-columns:1fr}.calcgrid{gap:12px}.lanes{grid-template-columns:1fr 1fr}.demo{padding:16px}.vec i{font-size:12px;padding:6px 2px}.mcells{transform:scale(.92)}}
+#paper .opts label.option-correct{background:#dcf6e6;border-color:#369662;color:#116239}
+#paper .opts label.option-wrong{background:#ffe4e4;border-color:#d75252;color:#a01e28}
+#paper .opts label.option-correct input{accent-color:#15803d}
+#paper .opts label.option-wrong input{accent-color:#c52c36}
+#paper .reviewline{flex-wrap:wrap;align-items:baseline;row-gap:6px}
+#paper .reviewline .answer-pair{display:flex;flex-wrap:wrap;gap:4px 2.5em;min-width:0;max-width:100%}
+#paper .answer-pair>span{min-width:0;overflow-wrap:anywhere}
+#paper .answer-pair .answer-ok{color:#116239}
+#paper .answer-pair .answer-wrong{color:#a01e28}
+#paper .answer-pair .answer-check{color:var(--gold)}
+#paper .answer-pair .answer-empty{color:var(--muted)}
+/* Keep the watermark in the outer margin and clear of the back-to-top button. */
+.studysha-mark{position:fixed;right:12px;bottom:84px;z-index:5;pointer-events:none;user-select:none;-webkit-user-select:none;white-space:nowrap;font:600 12px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.045em;color:var(--ink,#193332);opacity:.24}
+@media screen and (max-width:1359px){
+ .studysha-mark{writing-mode:vertical-rl;font-size:clamp(8px,2.35vw,12px);right:clamp(0px,calc(1.5% - .5em),18px)}
+}
+@media print{
+ .studysha-mark{display:none!important}
+ @page{margin-bottom:10mm;@bottom-right{content:"StudySha";font:600 8pt/1 "Segoe UI",Arial,sans-serif;letter-spacing:.045em;color:rgba(25,51,50,.24)}}
+}
+</style><style>
+.top a.home-link{flex:none;gap:9px;text-decoration:none}
+.top a.home-link .home-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:var(--soft);color:var(--green,var(--red))}
+.top a.home-link .home-icon svg{height:19px;width:19px}
+.top a.home-link small{margin:0 11px 0 0;padding:0 11px 0 0;border-left:0;border-right:1px solid var(--line);font-size:14px;color:var(--green,var(--red));font-weight:600}
+.top a.home-link:hover .home-icon{color:white;background:var(--green,var(--red))}
+.source span{overflow-wrap:anywhere}
+@media screen{.relbox>div,.subs>div{min-width:0}.subs .sq{overflow-wrap:anywhere}}
+@media(max-width:1110px){.top a.home-link small{display:none}.top a.home-link{gap:6px}}
+@media(max-width:490px){.top a.home-link .home-icon{width:29px;height:29px}.top a.home-link{font-size:16px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand home-link" href="./index.html" aria-label="返回全部课程" title="返回全部课程">
+<span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg></span>
+<span><small>全部课程</small>嵌入式系统</span></a>
+<nav id="nav"><a href="#list" data-ico="list">知识清单</a><a href="#lab" data-ico="play">图解演算</a><a href="#exam" data-ico="paper">题目预测</a></nav>
+<span class="print-slot" aria-hidden="true"></span>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero"><div class="cover"><div class="eyebrow" id="kicker"></div><h1 id="heading"></h1><p id="intro"></p><div class="meta" id="meta"></div></div>
+<svg class="art" viewBox="0 0 470 214" fill="none" aria-hidden="true">
+<defs>
+<pattern id="pg" width="34" height="19" patternUnits="userSpaceOnUse"><path d="M0 9.5 17 0 34 9.5 17 19Z" stroke="#8ec4b2" stroke-width=".6" opacity=".55"/></pattern>
+<linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".52" stop-color="#eaf7f0"/></linearGradient>
+<mask id="m"><rect width="470" height="214" fill="url(#fade)"/></mask>
+</defs>
+<rect width="470" height="214" fill="url(#pg)" mask="url(#m)"/>
+<g transform="translate(286 20)"><text x="0" y="-6" fill="#3f7f6e" font-size="10" font-family="Consolas,monospace" letter-spacing="1">C = A × B</text>
+<g stroke="#6bb8a0" stroke-width="1">
+<rect x="0" y="0" width="26" height="24" fill="#ffffffaa"/><rect x="29" y="0" width="26" height="24" fill="#ffffffaa"/><rect x="58" y="0" width="26" height="24" fill="#ffffffaa"/><rect x="87" y="0" width="26" height="24" fill="#ffffffaa"/>
+<rect x="0" y="27" width="26" height="24" fill="#ffffffaa"/><rect x="29" y="27" width="26" height="24" fill="#ffffffaa"/><rect x="58" y="27" width="26" height="24" fill="#ffffffaa"/><rect x="87" y="27" width="26" height="24" fill="#ffffffaa"/>
+<rect x="0" y="54" width="26" height="24" fill="#ffffffaa"/><rect x="29" y="54" width="26" height="24" fill="#ffffffaa"/><rect x="58" y="54" width="26" height="24" fill="#ffffffaa"/><rect x="87" y="54" width="26" height="24" fill="#ffffffaa"/>
+<rect x="0" y="81" width="26" height="24" fill="#ffffffaa"/><rect x="29" y="81" width="26" height="24" fill="#ffffffaa"/><rect x="58" y="81" width="26" height="24" fill="#ffffffaa"/><rect x="87" y="81" width="26" height="24" fill="#ffffffaa"/>
+</g>
+<rect x="29" y="27" width="26" height="24" fill="#1c8672"/><rect x="58" y="54" width="26" height="24" fill="#1c8672"/><rect x="0" y="81" width="26" height="24" fill="#79c4a9" opacity=".55"/></g>
+<path d="M343 132v18" stroke="#2b8f76" stroke-width="1.6"/><path d="m343 154-4-7h8z" fill="#2b8f76"/>
+<text x="352" y="147" fill="#3f7f6e" font-size="9.5" font-family="Consolas,monospace">FMLA ×16</text>
+<g transform="translate(222 160)"><rect width="196" height="34" rx="7" fill="#ffffffcc" stroke="#2b8f76"/>
+<path d="M49 0v34M98 0v34M147 0v34" stroke="#9fd4c2"/>
+<text x="24.5" y="22" text-anchor="middle" fill="#0c5a4d" font-size="10.5" font-family="Consolas,monospace">lane0</text>
+<text x="73.5" y="22" text-anchor="middle" fill="#0c5a4d" font-size="10.5" font-family="Consolas,monospace">lane1</text>
+<text x="122.5" y="22" text-anchor="middle" fill="#0c5a4d" font-size="10.5" font-family="Consolas,monospace">lane2</text>
+<text x="171.5" y="22" text-anchor="middle" fill="#0c5a4d" font-size="10.5" font-family="Consolas,monospace">lane3</text>
+<text x="0" y="-7" fill="#3f7f6e" font-size="9.5" font-family="Consolas,monospace">128 bit / 4 × f32</text></g>
+<g fill="#c88a24"><circle cx="244" cy="97" r="3.4"/><circle cx="470" cy="60" r="3"/></g>
+</svg></section>
+<div id="listPanel" class="split">
+<aside><div class="rail">
+<section class="progress box"><div class="row"><b>掌握进度</b><strong id="progressPct">0%</strong></div><div class="track"><i id="progressBar"></i></div><div id="progressText"></div></section>
+<section class="catalog box"><div class="railname">章节目录</div><div id="chapters"></div></section>
+<div class="sideActions"><button class="btn" id="marked" data-ico="star">星标</button><button class="btn" id="todo" data-ico="circle">未掌握</button></div>
+<p class="hint">进度只存在本机浏览器。标「补充」的条目来不及可以跳过。</p>
+</div></aside>
+<article>
+<div class="searchline"><label class="search"><span id="lens"></span><input type="search" id="search" autocomplete="off" placeholder="搜索全部章节，如 FLOPS、带宽、FMLA、异常向量" aria-label="搜索全部章节"></label><button class="btn" id="recall" data-ico="eye">背诵模式</button><button class="btn" id="expand" data-ico="expand">全部展开</button></div>
+<div class="filters"><div id="levels" class="group"><button data-l="1">只看得分要点</button><button data-l="0">全部要点</button></div><div id="tags"></div></div>
+<div id="caption"></div>
+<div id="cards"></div>
+<div id="listEnd"></div>
+</article></div>
+<div id="labPanel" hidden><div id="labnav" class="labnav"></div><section class="box demo" id="demo"></section></div>
+<div id="examPanel" hidden><div class="split">
+<aside><div class="rail"><div class="box examRail">
+<div class="row"><b>可选计时</b><span id="clock">90:00</span></div>
+<div class="row"><button id="start" class="btn primary">开始计时</button><button id="resetTimer" class="btn">重置</button></div>
+<div id="paperNav"></div>
+<button class="btn full" id="grade">核对整卷</button>
+<p class="hint" id="result"></p>
+<div id="jump"></div>
+<button class="textbtn" id="clear">清空本卷答案</button>
+</div></div></aside>
+<article id="paper"></article>
+</div></div>
+<footer><span>深圳理工大学 · 嵌入式系统与微机原理 / 高性能计算专题　2026 秋</span><span>按课件、课堂录音与板书整理　·　仅供个人复习</span></footer>
+</main>
+<button class="backtop" title="回到顶部" aria-label="回到顶部" hidden>↑</button>
+<span class="studysha-mark" aria-hidden="true">StudySha</span>
+<script>
+const chapters={1:["性能计算","峰值算力、内存带宽、GEMM 吞吐、Roofline。四个公式，必考。"],2:["向量化点积","NEON 四件套指令、lane 归属、尾部处理。老师说真的会考。"],3:["整数矩阵乘","2×8 乘 8×2 的 I8MM 流程，重点在 data layout。"],4:["GEMM 优化","访存顺序 → 分块 → 打包 → 微内核 → 流水 → 预取，每一步都要能画。"],5:["存储层次与上限","L1/L2/L3 带宽、cache line、IPC。解释 GEMM 为什么卡在这里。"],6:["ARM9 体系结构","7 种模式、37 个寄存器、CPSR、异常向量。概念题的主要来源。"],7:["嵌入式基础","定义、组成、处理器分类、RTOS。两分选择填空，最后再看。"]};
+const chs=[1,2,3,4,5,6,7];
+const data=[
+{ch:1,tag:"计算",level:1,title:"峰值算力：一条公式串起四个参数",
+lead:"频率 × 每周期 FMA 数 × lane 数 × 2。四个因子漏一个，结果就差一倍以上。",
+body:`<p>峰值浮点性能回答的是「这颗核理论上最快能算多快」。只和硬件参数有关，和代码无关。</p>
+<div class="tbl"><table><tr><th>因子</th><th>含义</th><th>鲲鹏 920 黑板参数</th></tr><tr><td>频率 f</td><td>每秒多少个时钟周期</td><td>2.2 GHz = 2.2×10⁹ /s</td></tr><tr><td>FMA/周期</td><td>每周期能发射几条 FMA 指令</td><td>2 条</td></tr><tr><td>lane 数</td><td>一条向量指令同时算几个数 = 寄存器位宽 ÷ 数据位宽</td><td>128 ÷ 32 = 4</td></tr><tr><td>FLOP/FMA</td><td>一条 FMA 做几次浮点运算（1 乘 + 1 加）</td><td>2</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">峰值 = 2.2×10⁹ × 2 × 4 × 2 = 35.2×10⁹ FLOP/s = <b>35.2 GFLOPS</b></div>
+<div class="tip">黑板上的写法是 <b>2.2 × 4 × 2 × 2</b>，标注 NEON / ISSUE / FMA，和上面的公式完全同构，只是乘法顺序换了。考试按题目给的频率代，别背死 35.2。</div>
+<div class="warn">GEMM 作业那台机器主频是 2.6 GHz，同一公式得 2.6×2×4×2 = <b>41.6 GFLOPS</b>（课件实测峰值 41.57）。两个数都出现过，认准题目给的是哪一个。</div>`,
+q:"某核 3.0 GHz，每周期发射 2 条 FMA，NEON 128 位跑 FP32，峰值多少？若改跑 FP64 呢？",
+a:`<p>FP32：3.0×10⁹ × 2 × 4 × 2 = 48×10⁹ = <b>48 GFLOPS</b>。</p><p>FP64：一个数占 64 位，lane = 128÷64 = 2，所以 3.0×2×2×2 = <b>24 GFLOPS</b>。位宽翻倍，lane 减半，峰值正好一半。</p>`},
+{ch:1,tag:"计算",level:1,title:"内存带宽：位宽先除以 8",
+lead:"带宽 = 频率 × 位宽(Byte) × 通道数。位宽不除 8，单位就变成 Gb/s，差 8 倍。",
+body:`<p>带宽回答「每秒能从内存搬多少字节」。GEMM 这类要不停喂数据的程序，带宽往往就是真正的天花板。</p>
+<div class="tbl"><table><tr><th>量</th><th>取值</th><th>说明</th></tr><tr><td>等效频率</td><td>1333 MT/s</td><td>DDR 每个时钟周期传两次，厂商标的已是等效值</td></tr><tr><td>位宽</td><td>64 bit = 8 Byte</td><td><b>必须除以 8</b>，这是最容易丢分的一步</td></tr><tr><td>通道数</td><td>4</td><td>4 根内存条并行</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">单条 = 1333 × 8 = 10664 MB/s ≈ <b>10.4 GB/s</b><br>四通道 = 10.4 × 4 ≈ <b>41.6 GB/s</b></div>
+<div class="warn">两个高频错误：① 位宽 64 直接乘，得到 Gb/s；② 又把 1333 乘 2，因为 DDR 是双沿。厂商标的 1333 已经是等效频率，<b>不要再乘 2</b>。</div>
+<div class="tip">注意 41.6 GB/s 和 41.6 GFLOPS 数值撞了，这是巧合。一个是大 B（字节），一个是 FLOP，别在卷子上写混。</div>`,
+q:"DDR4-3200，64 位位宽，双通道，带宽多少？",
+a:`<p>3200 MT/s × (64÷8) B × 2 = 3200 × 8 × 2 = 51200 MB/s = <b>51.2 GB/s</b>。</p><p>单条 25.6 GB/s，两条 51.2 GB/s。若题目给的是核心频率 1600 MHz，先乘 2 得 3200 MT/s 再套公式。</p>`},
+{ch:1,tag:"计算",level:1,title:"GEMM 吞吐量：2MNK 是怎么来的",
+lead:"算一个 C 元素要 K 次乘 + K 次加 = 2K 次运算，C 有 MN 个元素，所以总量 2MNK。",
+body:`<p>实测性能 = 干了多少活 ÷ 花了多少时间。</p>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">GFLOPS = 2MNK ÷ 时间(s) ÷ 10⁹<br>效率 = 实测 GFLOPS ÷ 峰值 GFLOPS</div>
+<div class="tbl"><table><tr><th>量</th><th>1024×1024×1024 的完整 GEMM</th></tr><tr><td>运算量</td><td>2 × 1024³ = 2.147×10⁹ FLOP</td></tr><tr><td>耗时</td><td>57.91 ms</td></tr><tr><td>吞吐</td><td>2.147×10⁹ ÷ 0.05791 = <b>37.09 GFLOPS</b></td></tr><tr><td>效率</td><td>37.09 ÷ 41.6 ≈ <b>89%</b></td></tr></table></div>
+<div class="tip">「2」不能丢：一次乘、一次加，两条运算。只写 MNK 会得到一半的答案。</div>`,
+q:"朴素三重循环跑 1024³ 只有 0.23 GFLOPS，耗时多少秒？效率多少？",
+a:`<p>t = 2×1024³ ÷ (0.23×10⁹) = 2.147×10⁹ ÷ 2.3×10⁸ ≈ <b>9.34 s</b>。</p><p>效率 = 0.23 ÷ 41.6 ≈ 0.55%，课件记 0.6%。同一个矩阵乘，优化前后差 160 倍，多数时间浪费在等内存。</p>`},
+{ch:1,tag:"画图",level:1,title:"Roofline：先看拐点落在哪",
+lead:"性能上限 = min(峰值算力, 算术强度 × 带宽)。拐点 = 峰值 ÷ 带宽。",
+body:`<p>算术强度 AI = 计算量(FLOP) ÷ 搬运量(Byte)，单位 FLOP/B。它决定你撞的是「算得不够快」还是「喂得不够快」。</p>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">拐点 = 41.6 GFLOPS ÷ 带宽<br>L1 81.46 GB/s → 0.51　L2 53.86 → 0.77　L3 19.13 → <b>2.17</b></div>
+<div class="tbl"><table><tr><th>GEMM 的 AI</th><th>数值</th><th>相对 L3 拐点 2.17</th></tr><tr><td>理想（每数只搬一次）</td><td>≈ 170</td><td>远在右侧 → 计算 bound</td></tr><tr><td>PMU 实测（含重复读）</td><td>20.25</td><td>仍在右侧 → 还是计算 bound</td></tr></table></div>
+<p><b>结论</b>：GEMM 在 L3 这条线上是计算受限，不缺带宽。所以优化方向是压微内核周期（8.59 → 8.00），不是省搬运。</p>
+<div class="quickfig"><div class="figlabel">拐点左边：斜线，AI × 带宽　｜　右边：水平线，峰值 41.6</div><div class="blocks"><div class="waste" style="flex:3">AI &lt; 2.17<br>带宽 bound</div><div class="fill" style="flex:7">AI &gt; 2.17　计算 bound　GEMM 在这里</div></div></div>`,
+q:"某程序 AI = 1.0，在 L3 上跑，性能上限是多少？若 AI = 4 呢？",
+a:`<p>AI=1.0 &lt; 2.17，落在斜线区：1.0 × 19.13 = <b>19.13 GFLOPS</b>，带宽 bound。</p><p>AI=4 &gt; 2.17，落在水平区：上限就是峰值 <b>41.6 GFLOPS</b>，再提高 AI 也没用。</p>`},
+{ch:2,tag:"简答",level:1,title:"SIMD：128 位怎么切成 4 个 lane",
+lead:"一条指令同时算 4 个 float，前提是数据在向量寄存器里排成 4 个 lane。",
+body:`<p>NEON 是 ARM 的 SIMD 引擎。向量寄存器 128 位，FP32 一个数 32 位，所以一条寄存器装 4 个数，这 4 个位置叫 <b>lane</b>（通道）。</p>
+<div class="tbl"><table><tr><th>数据类型</th><th>位宽</th><th>一个 128 位寄存器装几个</th></tr><tr><td>FP32 / INT32</td><td>32</td><td>4</td></tr><tr><td>FP16 / INT16</td><td>16</td><td>8</td></tr><tr><td>INT8</td><td>8</td><td>16</td></tr></table></div>
+<p>鲲鹏 920 有 <b>32 个</b> 128 位向量寄存器（v0–v31），微内核设计的全部约束都来自这个 32。</p>
+<div class="tip">同一时刻，lane0 只和 lane0 运算，不会串到别的 lane。所谓「4 个 lane 各算各的」，就是这个意思。</div>`,
+q:"128 位寄存器跑 INT8，一条指令能同时算几个数？为什么 I8MM 的 2×8 矩阵刚好塞得下？",
+a:`<p>128 ÷ 8 = <b>16 个</b>。</p><p>2×8 = 16 个 INT8，正好 128 位，一个寄存器装完整个 A。这是后面 data layout 讨论的起点。</p>`},
+{ch:2,tag:"填空",level:1,title:"四条指令：看名字猜用途",
+lead:"v=vector, dup=复制, q=128 位, ld=load, fma=乘加, addv=跨 lane 相加。",
+body:`<p>考试会给指令表，但只给参数、不给解释。所以必须能从助记符拆出含义。</p>
+<div class="tbl"><table><tr><th>Intrinsic</th><th>拆名</th><th>做什么</th></tr><tr><td><code>vdupq_n_f32</code></td><td>dup 复制 + q 128 位</td><td>把一个标量复制 4 份，得到 {0,0,0,0}，用于累加器清零</td></tr><tr><td><code>vld1q_f32</code></td><td>ld1 连续取一段</td><td>从地址一次 load 4 个连续的 FP32</td></tr><tr><td><code>vfmaq_f32</code></td><td>FMA 融合乘加，三操作数</td><td>sum = sum + va × vb，<b>按 lane 一一对应</b></td></tr><tr><td><code>vaddvq_f32</code></td><td>addv = across vector</td><td>把 4 个 lane 横向相加成一个标量</td></tr></table></div>
+<div class="warn">最容易混的是最后两条：FMA 是「竖向」逐 lane 累加，4 个 lane 全程不合并；addv 才是「横向」把 4 个 lane 加成一个数。少了 addv，答案就错 4 倍。</div>`,
+q:"vfmaq_f32 和 vaddvq_f32 的区别是什么？为什么点积循环结束后必须用 vaddvq？",
+a:`<p>FMA 做的是 <code>sum[i] += a[i]×b[i]</code>，i = 0…3，四个 lane 各自独立累加，互不相加。</p><p>循环结束时 sum 里是 4 个部分和，不是最终结果，必须用 vaddvq 把 sum[0]+sum[1]+sum[2]+sum[3] 横加起来，才得到点积的标量值。</p>`},
+{ch:2,tag:"画图",level:1,title:"点积代码：顺序一步都不能乱",
+lead:"清零 → 循环里 load A、load B、FMA → 循环外水平相加 → 补尾巴。",
+body:`<pre><code>float dot(const float *a, const float *b, int n) {
+  float32x4_t sum = vdupq_n_f32(0.0f);        // ① 4 个 0，清零
+  for (int i = 0; i + 4 &lt;= n; i += 4) {       // ② 步长 4
+    float32x4_t va = vld1q_f32(a + i);        // ③ load A 的 4 个
+    float32x4_t vb = vld1q_f32(b + i);        // ④ load B 的 4 个
+    sum = vfmaq_f32(sum, va, vb);             // ⑤ 按 lane 累加
+  }
+  float result = vaddvq_f32(sum);             // ⑥ 4 个 lane 横加
+  for (int i = n - (n % 4); i &lt; n; i++)       // ⑦ 尾巴用标量补
+    result += a[i] * b[i];
+  return result;
+}</code></pre>
+<div class="quickfig"><div class="figlabel">循环里发生的事：load 两组 4 个，乘加进 4 个独立累加器</div><div class="blocks"><div class="edge" style="flex:4">a[i..i+3]</div><div class="grey" style="flex:1">×</div><div class="edge" style="flex:4">b[i..i+3]</div><div class="grey" style="flex:1">→</div><div class="fill" style="flex:4">sum[0..3]</div></div></div>
+<p><b>若 N 能被 4 整除</b>，循环结束时：</p>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">sum[j] = Σ a[4t+j]·b[4t+j]　（j = 0,1,2,3）<br>即 lane j 收的是<b>下标 ≡ j (mod 4)</b> 的那些乘积</div>
+<div class="tip">这个「mod 4 分组」是老师反复强调的点，也是最好出计算题的地方。</div>`,
+q:"N = 8，a = b = (1,2,3,4,5,6,7,8)。写出 sum 的 4 个 lane 和最终 result。",
+a:`<p>乘积 p[i] = a[i]·b[i] = (1,4,9,16,25,36,49,64)。</p>
+<p>lane0 = p0+p4 = 1+25 = <b>26</b>；lane1 = p1+p5 = 4+36 = <b>40</b>；lane2 = p2+p6 = 9+49 = <b>58</b>；lane3 = p3+p7 = 16+64 = <b>80</b>。</p>
+<p>result = 26+40+58+80 = <b>204</b>。校验：Σi² (i=1..8) = 204。✓</p>`},
+{ch:2,tag:"计算",level:1,title:"尾部处理：N 不是 4 的倍数",
+lead:"向量部分只算到 ⌊N/4⌋×4，剩下的从 n-(n%4) 开始用标量补。",
+body:`<p>向量循环的条件是 <code>i + 4 &lt;= n</code>，所以当 N 不是 4 的倍数时，最后 1～3 个元素进不了循环。</p>
+<div class="tbl"><table><tr><th>N</th><th>向量算掉的</th><th>尾巴下标</th><th>尾巴个数</th></tr><tr><td>7</td><td>0–3（4 个）</td><td>4,5,6</td><td>3</td></tr><tr><td>1003</td><td>0–999（1000 个）</td><td>1000,1001,1002</td><td>3</td></tr><tr><td>1024</td><td>全部</td><td>无</td><td>0</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">尾巴起点 = n − (n % 4)　　n % 4 = 0 时循环不执行</div>
+<div class="warn">别把尾巴直接丢掉，也别把它加进某个 lane 就算完。尾巴要累加到 <b>result</b>（横加之后那个标量）上，不是加到 sum 的向量里。</div>`,
+q:"N = 1003，向量循环执行多少次？最后一次处理的最后一个下标是几？尾巴从哪个下标开始？",
+a:`<p>N÷4 = 250 余 3，循环执行 <b>250 次</b>，处理下标 0–999，最后一次的 i = 996，处理 996–999。</p>
+<p>尾巴起点 = 1003 − 3 = <b>1000</b>，补 1000、1001、1002 三个。</p>`},
+{ch:3,tag:"画图",level:1,title:"2×8 乘 8×2：一条 MLA 算完 4 个输出",
+lead:"load C → load A → load B → MLA 累加 → store C。老师要你画的就是这个数据流。",
+body:`<p>课件第二个例子用 I8MM（INT8 矩阵乘）做小矩阵乘：A 是 2×8，B 是 8×2，结果 C 是 2×2。</p>
+<div class="quickfig"><div class="figlabel">形状对齐：A 的列数 = B 的行数 = 8</div><div class="blocks"><div class="fill" style="flex:2">A 2×8</div><div class="grey" style="flex:1">×</div><div class="edge" style="flex:2">B 8×2</div><div class="grey" style="flex:1">=</div><div class="waste" style="flex:2">C 2×2</div></div></div>
+<p><b>五步流程</b>（顺序要能默写）：</p>
+<div class="tbl"><table><tr><th>步</th><th>动作</th><th>为什么</th></tr><tr><td>①</td><td>load C</td><td>C 要先读进来当累加初值</td></tr><tr><td>②</td><td>load A</td><td>2×8 = 16 个 INT8 = 128 位，一个寄存器装完</td></tr><tr><td>③</td><td>load B</td><td>按指令要求的顺序装进寄存器</td></tr><tr><td>④</td><td>MLA 到 result</td><td>乘加一体，4 个输出同时推进</td></tr><tr><td>⑤</td><td>store 回 C</td><td>写回内存</td></tr></table></div>
+<div class="tip">录音里把这条指令说成「英特尔 8 的矩阵层」，是语音转写错误。课件标题是 ARM 的 <b>I8MM: Integer Matrix Multiply</b>，属 ARMv8.6 的整数矩阵扩展。指令名以考卷给的指令表为准。</div>`,
+q:"为什么 A（2×8）能整个装进一个 128 位向量寄存器，而 B（8×2）要另外排？",
+a:`<p>A：2×8 = 16 个 INT8，16×8 = 128 位，正好一个寄存器。</p>
+<p>B：也是 16 个 INT8，同样装得下，但它是 8 行 2 列，<b>元素顺序和指令期望的不一样</b>，所以要按 k 重新排成 (b00,b01,b10,b11,…)，也就是 data layout 的问题。</p>`},
+{ch:3,tag:"简答",level:1,title:"data layout：指令要什么顺序就摆什么顺序",
+lead:"向量指令按固定位置取数，矩阵在内存里的排布必须和它对齐，否则取错元素。",
+body:`<p>这是老师对这题的定位：<b>「主要看 data layout，指令集会提供，但填哪里要你自己判断。」</b></p>
+<p>矩阵乘 C[i][j] = Σ A[i][k]·B[k][j] 要求：算 C 的第 i 行第 j 列时，要拿 A 的<b>第 i 行</b>和 B 的<b>第 j 列</b>。但 B 是行主序存的，同一列的元素在内存里隔着 ldb。</p>
+<div class="tbl"><table><tr><th>矩阵</th><th>内存里连续的是</th><th>指令要的是</th><th>怎么办</th></tr><tr><td>A（2×8）</td><td>一行 8 个</td><td>整个 2×8 打包</td><td>按行拼进寄存器即可</td></tr><tr><td>B（8×2）</td><td>一行 2 个</td><td>按 k 交替（b00,b01,b10,b11…）</td><td>重排 / pack</td></tr></table></div>
+<div class="warn">不重排直接喂进去，取到的是同一行相邻的两个数，不是同一列的两个数，算出来的 C 每一格都是错的。这类题答「要 pack，否则按行取数会取错」就拿到了分。</div>`,
+q:"把行主序的 B（8×2）直接交给按列取数的乘加指令，会发生什么？正确做法是什么？",
+a:`<p>指令以为每隔一个位置就是同列的下一行，实际取到的是同一行里相邻的两列元素，矩阵乘的对应关系整个错位，结果全错。</p>
+<p>正确做法：先按指令要求的顺序<b>打包</b>成 (b00,b01,b10,b11,…)，只把行距从 ldb 换成 2，再 load 进寄存器。</p>`},
+{ch:4,tag:"画图",level:1,title:"朴素 GEMM 为什么慢 16 倍",
+lead:"B 按列读，每条 64 字节的 cache line 只用上 1 个 float。",
+body:`<p>行主序存储，三层循环写成 i-j-k，最内层是 k：</p>
+<pre><code>for (int i = 0; i &lt; M; i++)
+  for (int j = 0; j &lt; N; j++)
+    for (int k = 0; k &lt; K; k++)
+      C[i*ldc+j] += A[i*lda+k] * B[k*ldb+j];</code></pre>
+<div class="tbl"><table><tr><th>数据</th><th>内层 k 变化时地址怎么走</th><th>一条 cache line 用上几个</th></tr><tr><td>A[i][k]</td><td>+1，沿行</td><td>16 个全用上</td></tr><tr><td>B[k][j]</td><td>+ldb，跨行跳</td><td><b>1 个</b>，利用率 1/16</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">cache line 64 B ÷ 4 B/float = <b>16 个 float</b><br>实测 1024³：<b>0.23 GFLOPS</b>，效率 0.6%</div>
+<div class="tip">「CPU 一次搬一条 cache line」是这题的全部前提。搬 64 字节只用 4 字节，剩下 60 字节白搬，带宽全浪费在取用不上的数上。</div>`,
+q:"cache line 多大？能装几个 float？B 按列访问时每条 line 实际用上几个？",
+a:`<p>课件给的 cache line 是 <b>64 B</b>，64÷4 = <b>16 个 float</b>。</p>
+<p>B[k][j] 随 k 变化跨行，同一列的下一个元素在下一个 cache line 里，所以每条 line 只用到 <b>1 个</b>，利用率 1/16。</p>`},
+{ch:4,tag:"画图",level:1,title:"循环交换 ijk → ikj：第一步优化，核心",
+lead:"把 k 提到 j 外面，A 取成标量，内层 j 沿 B 的行 +1。性能 ×33.6。",
+body:`<pre><code>for (int i = 0; i &lt; M; i++)
+  for (int k = 0; k &lt; K; k++) {
+    float a = A[i*lda+k];              // A 只取 1 次，放寄存器
+    for (int j = 0; j &lt; N; j++)
+      C[i*ldc+j] += a * B[k*ldb+j];    // B、C 都沿行 +1
+  }</code></pre>
+<div class="tbl"><table><tr><th>数据</th><th>ijk（k 在内）</th><th>ikj（j 在内）</th></tr><tr><td>A</td><td>沿行，+1</td><td>不变（已取成标量 a）</td></tr><tr><td>B</td><td>沿列，<b>+ldb 跨行</b></td><td>沿行，<b>+1</b></td></tr><tr><td>C</td><td>不变</td><td>沿行，+1</td></tr></table></div>
+<div class="quickfig"><div class="figlabel">B 的访存路径：左图跳着走，右图顺着走</div><div class="blocks"><div class="waste" style="flex:1">ijk：↓ 跨行，每步 miss</div><div class="fill" style="flex:1">ikj：→ 连续，一条 line 用 16 个</div></div></div>
+<p>实测：7.81 GFLOPS（18.8%），是朴素版的 <b>33.6 倍</b>。只交换了两层循环，没有改任何算法。</p>
+<div class="warn">老师原话：<b>「任何应用里一定要保证 memory 连续访问，只要触发 cache miss，代码性能铁定好不了。」</b>这句可以直接当简答题的总纲。</div>`,
+q:"画出（或说明）ijk 与 ikj 两种顺序下 B 的访存路径差别，并解释性能差 30 多倍的原因。",
+a:`<p>ijk：内层是 k，访问 B[k][j]，k 每加 1 地址就 +ldb，跳到下一行同一列。每一步都跨过一整行，几乎每次都是 cache miss，一条 line 只用 1 个数。</p>
+<p>ikj：内层是 j，访问 B[k][j]，j 每加 1 地址就 +1，沿着 B 的第 k 行顺序读。一条 64 B 的 line 里 16 个数全部用上，miss 次数降到 1/16。</p>
+<p>所以同样的运算量，访存次数差一个数量级，性能就差了 33.6 倍。</p>`},
+{ch:4,tag:"计算",level:1,title:"缓存分块：把工作集塞进 L2",
+lead:"1024³ 的 A+B+C 共 12 MiB，只有 L3 放得下；切成 128³ 三块共 192 KiB。",
+body:`<p>ikj 解决了连续性，但整个矩阵还是太大，数据反复从 L3 甚至内存搬。分块（cache blocking）就是沿 M、N、K 各切一刀，一次只算一小块。</p>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">A、B、C 合计 = 4 B × (MK + KN + MN) = 4 × 3 × 1024² = <b>12 MiB</b><br>128³ 分块：A 块 128×128×4 = 64 KiB，三块共 <b>192 KiB &lt; L2 512 KiB</b></div>
+<p>块里每个数被用 128 次：A 用 Nc 次，B 用 Mc 次，C 累加 Kc 次。</p>
+<div class="warn">单独上分块，实测只有 <b>4.55 GFLOPS</b>，比 ikj 的 7.81 还低（−41.7%）。原因是块内的行之间还隔着 ld，换一行就跳一次，连续性被破坏了。<b>分块是必要的基础设施，但要等打包做完才兑现收益。</b></div>
+<div class="tip">老师问「做分块和寄存器分块在干嘛」，标准答案一句：提高数据局部性，让正在算的数据尽量待在 L1，放不下就 L2。</div>`,
+q:"128³ 分块时，A 块、B 块、C 块各多大？为什么分块后性能反而下降？",
+a:`<p>每块 128×128 个 float × 4 B = <b>64 KiB</b>，三块合计 192 KiB，能放进 512 KiB 的 L2。</p>
+<p>下降是因为块还留在原矩阵里，块内换一行要跨一个 ld（A 跨 lda，B 跨 ldb），数据不连续，每次换行仍然可能 miss。要再补一步 <b>pack</b>，把块拷成连续的小矩阵，收益才出来。</p>`},
+{ch:4,tag:"简答",level:1,title:"数据打包 pack：让块内连续",
+lead:"offline 算前把整个矩阵打包，inline 用到哪块才打哪块。A 要转置，B 只换行距。",
+body:`<div class="tbl"><table><tr><th>方式</th><th>什么时候打包</th><th>缓冲区</th><th>实测</th></tr><tr><td>offline pack</td><td>计算前，整个 A、B</td><td>和原矩阵一样大，额外内存多</td><td>12.17 GFLOPS（29.2%）</td></tr><tr><td>inline pack</td><td>每个块用之前</td><td>只有一块大，反复覆盖</td><td>12.29 GFLOPS（29.5%）</td></tr></table></div>
+<div class="tbl"><table><tr><th>矩阵</th><th>打包要做什么</th><th>为什么</th></tr><tr><td>A</td><td><b>转置</b></td><td>微内核一步 k 要 a0k,a1k,a2k,a3k 连续 → 按列取，原矩阵里隔着 lda</td></tr><tr><td>B</td><td>只把行距从 ldb 换成 Nr</td><td>一步 k 要 B 第 k 行的 16 个数，本来就连着</td></tr></table></div>
+<p>打包后，块 0 换一行只跨块宽，不再跨整个 ld，「中间夹着别的块」的问题消失。</p>`,
+q:"为什么 A 打包必须转置，B 却不用？",
+a:`<p>4×16 微内核每走一步 k，要一条 load 拿到 A 的 4 行同一个 k（a0k–a3k）。这 4 个值在原矩阵里属于不同行，隔着 lda，必须转置成连续排布。</p>
+<p>B 每步 k 要的是第 k 行的 16 个连续元素，本来就在一起，只需把行距从 ldb 改成 16，不需要转置。</p>`},
+{ch:4,tag:"计算",level:1,title:"寄存器分块：4×16 微内核用 21 个寄存器",
+lead:"16 个 C 累加器 + 1 个 A + 4 个 B = 21，一步 k 用 16 条 FMLA 更新整个 4×16 块。",
+body:`<p>微内核一次算 C 的一个 Mr×Nr 小块，全程放在寄存器里：开头 load 一次，K 步算完再 store 一次。本教程取 <b>4×16</b>。</p>
+<div class="tbl"><table><tr><th>占用</th><th>个数</th><th>说明</th></tr><tr><td>C 累加器</td><td>16</td><td>4 行 × 16 列 ÷ 4 lane = 16 个寄存器</td></tr><tr><td>A 的 load 寄存器</td><td>1</td><td>装 4 行同一个 k</td></tr><tr><td>B 的 load 寄存器</td><td>4</td><td>装 16 个数</td></tr><tr><td><b>合计</b></td><td><b>21</b></td><td>上限 32，还剩 11 个</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">计算访存比 = FMLA 条数 ÷ load 条数 = 16 ÷ 5 = <b>3.2</b></div>
+<p><b>外积视角</b>：每走一步 k，拿 A 的第 k 列（4 个数）乘 B 的第 k 行（16 个数），得到 4×16 个乘积，全部累加进 C。K 步走完，C 块就是 K 个外积之和。</p>
+<div class="warn">ikj 里每做一次乘加都要读写一次 C；微内核把 C 关在寄存器里，读写次数从 K 次降到 1 次。这才是 12.52 → 26.48 的来源。</div>
+<div class="tip">其他形状：8×8 用 20 个寄存器（比值 4.0），8×12 用 29 个（4.8），6×16 用 32 个（4.4）。设计原则两条：寄存器放得下，计算访存比越高越好。</div>`,
+q:"4×16 微内核为什么是 21 个寄存器？还剩几个能用来做双缓冲？",
+a:`<p>16（C）+ 1（A）+ 4（B）= 21 个。总共有 32 个向量寄存器，剩 <b>11 个</b>。</p>
+<p>双缓冲需要两套 load 寄存器：2×(1+4) = 10 个，加上 16 个 C 共 26 个，仍然 ≤ 32，所以放得下。</p>`},
+{ch:4,tag:"简答",level:1,title:"三类依赖：为什么展开反而变慢",
+lead:"累加依赖换寄存器、加载依赖提前 load、地址依赖用基址+立即数。",
+body:`<div class="tbl"><table><tr><th>依赖</th><th>表现</th><th>解法</th></tr><tr><td>累加依赖</td><td>连着两条 FMLA 写同一个 C 寄存器</td><td>16 个累加器轮着用（cv00、cv10、cv20…）</td></tr><tr><td>加载依赖</td><td>刚 load 的寄存器马上被 FMLA 用</td><td>提前 load：算第 k 步时读第 k+1 步</td></tr><tr><td>地址依赖</td><td>指针刚加完就拿去 load</td><td>用「基址 + 立即数偏移」，展开一轮后再统一移指针</td></tr></table></div>
+<div class="tbl"><table><tr><th>版本</th><th>周期/k</th><th>GFLOPS（效率）</th></tr><tr><td>理想（每周期 2 条 FMLA）</td><td>8.00</td><td>41.6（100%）</td></tr><tr><td>单步</td><td>10.13</td><td>26.48（63.7%）</td></tr><tr><td>K 展开 2</td><td>11.07</td><td>24.31（58.4%）</td></tr><tr><td>+ 流水</td><td>8.12</td><td>31.10（74.8%）</td></tr><tr><td>+ 双缓冲</td><td>8.12</td><td>31.20（75.0%）</td></tr></table></div>
+<div class="warn">K 展开单独看是<b>变慢</b>的（26.48 → 24.31）。它只减少了循环开销，没解决「load 完要等数据」的问题，周期反而从 10.13 涨到 11.07。真正救回来的是流水：把 load 提前一整步，和 16 条 FMLA 重叠执行。</div>`,
+q:"为什么 K 展开后性能反而下降？后来靠什么补回来？",
+a:`<p>展开只是把两轮循环合并，省掉一点加减比较跳转的开销。但 load 紧跟 FMLA 的结构没变，FMLA 还是要等 load 的数据，而且展开后一轮里的指令更多，寄存器压力更大，周期/k 从 10.13 涨到 11.07。</p>
+<p>靠<b>流水</b>补回来：算第 k 步时把第 k+1 步的数据读进另一套寄存器，load 和使用之间隔了 16 条 FMLA（≈8 周期），延迟被盖住，周期降到 8.12。</p>`},
+{ch:4,tag:"简答",level:1,title:"十二步消融：优化的先后顺序",
+lead:"换序 ×33.6 起步，分块单独看还降，打包和微内核才是主升段。",
+body:`<div class="tbl"><table><tr><th>步</th><th>做了什么</th><th>GFLOPS</th><th>效率</th><th>比上一步</th></tr><tr><td>1</td><td>ijk 朴素</td><td>0.23</td><td>0.6%</td><td>—</td></tr><tr><td>2</td><td>ikj 循环交换</td><td>7.81</td><td>18.8%</td><td><b>×33.6</b></td></tr><tr><td>3</td><td>128³ 分块</td><td>4.55</td><td>10.9%</td><td>−41.7%</td></tr><tr><td>4</td><td>inline pack</td><td>12.29</td><td>29.5%</td><td>×2.7</td></tr><tr><td>5</td><td>循环顺序调整</td><td>12.52</td><td>30.1%</td><td>+1.8%</td></tr><tr><td>6</td><td>4×16 微内核</td><td>26.48</td><td>63.7%</td><td>×2.1</td></tr><tr><td>7</td><td>K 展开 2</td><td>24.31</td><td>58.4%</td><td>−8.2%</td></tr><tr><td>8</td><td>流水</td><td>31.10</td><td>74.8%</td><td>+27.9%</td></tr><tr><td>9</td><td>双缓冲</td><td>31.20</td><td>75.0%</td><td>+0.3%</td></tr><tr><td>10</td><td>NEON 打包</td><td>32.21</td><td>77.4%</td><td>+3.2%</td></tr><tr><td>11</td><td>分块参数</td><td>34.84</td><td>83.8%</td><td>+8.2%</td></tr><tr><td>12</td><td>软件预取</td><td>37.52</td><td>90.2%</td><td>+7.7%</td></tr></table></div>
+<p><b>口诀</b>：连续 → 分块 → 打包 → 微内核 → 流水 → 调参 → 预取。前两步是把访存理顺，中间三步是把计算密度做上去，最后两步是抠剩下的 10%。</p>`,
+q:"十二步里哪一步提升最大？为什么分块单独看是负收益却必须做？",
+a:`<p>第 2 步循环交换，<b>×33.6</b>，因为把 1/16 的 cache line 利用率修回接近 100%。</p>
+<p>分块本身不改访存顺序，块内换行还要跨 ld，所以单独看会降。但它把 12 MiB 的工作集切成 192 KiB 塞进 L2，是后面 pack 和微内核能生效的前提，不做分块，打包和寄存器复用都无从谈起。</p>`},
+{ch:4,tag:"简答",level:2,title:"循环顺序的三族选择（可跳）",
+lead:"最内层的块循环决定：哪个块常驻复用、哪个被重复 pack、C 沿哪个方向走。",
+body:`<div class="tbl"><table><tr><th>最内层</th><th>常驻复用</th><th>代价</th></tr><tr><td>Mc</td><td>B 块</td><td>A 重复 pack ⌈N/Nc⌉ 次，C 读写 ⌈K/Kc⌉ 遍（Goto 的选择）</td></tr><tr><td>Nc</td><td>A 块</td><td>B 重复 pack ⌈M/Mc⌉ 次，C 读写 ⌈K/Kc⌉ 遍</td></tr><tr><td>Kc</td><td>C 块</td><td>C 只读写一遍，但 A、B 都没有常驻复用</td></tr></table></div>
+<p>本教程的微内核沿 M 向量化（4×16，行主序），推导结果是 <b>Kc → Mc → Nc</b>：B 的 Kc×N 整片 pack 一次放 L3，A 块 Mc×Kc 常驻 L2。</p>
+<div class="tip">这题属于进阶，考到的概率不高。记不住推导没关系，记住结论和「最内层决定谁不动」这一句就够。</div>`,
+q:"为什么最终选 Kc → Mc → Nc，而不是把 Kc 放最内层？",
+a:`<p>Kc 最内时 A、B 都没有块常驻复用，两边都得重复 pack，只省下约 1/Kc 的 C 读写，不划算。</p>
+<p>Kc 放最外：A、B 都只 pack 一次，转置代价的差别消失；此时看 C——行主序下 C 沿行连续，让 Nc 在最内就是沿行走。所以是 Kc → Mc → Nc。</p>`},
+{ch:4,tag:"计算",level:2,title:"分块参数与软件预取（可跳）",
+lead:"L1 约 40 KiB 定 Kc=256，L2 约 192 KiB 定 Mc+Nc≤192，实测取 88 和 48。",
+body:`<div class="tbl"><table><tr><th>层级</th><th>放什么</th><th>约束</th><th>结果</th></tr><tr><td>L1</td><td>当前和下一个 A、B 微面板</td><td>2×(4+16)×Kc×4 B ≤ 40 KiB</td><td>Kc = 256</td></tr><tr><td>L2</td><td>打包的 A 块 + 当前 B 子块</td><td>4 B×Kc×(Mc+Nc) ≤ 192 KiB</td><td>Mc+Nc ≤ 192</td></tr><tr><td>L3</td><td>打包的 B（Kc×N）</td><td>N=1024 时 1 MiB</td><td>—</td></tr></table></div>
+<p>先算范围，再扫描找平台：Mc 取 4 的倍数、Nc 取 16 的倍数，实测 88–128 是一段平台（差别 &lt;0.2%），取 <b>Mc=88、Nc=48</b>。效果 32.21 → 34.84。</p>
+<p><b>预取</b>：一次 kernel 调用要发 256（B）+ 64（A）+ 4（C）= <b>320 条</b> cache line 预取。要<b>分散发送</b>插在 K 循环里，不能一次发完，否则塞满访存队列，当前 load 反而排队。提前量约 2000 周期，远大于 L2/L3 延迟。效果 34.84 → <b>37.52</b>（90.2%）。</p>`,
+q:"为什么 320 条预取要分散在 K 循环里发，而不是循环前一次发完？",
+a:`<p>访存队列容量有限。一次发 320 条会把它塞满，正在算的那一步的 load 只能排在这些预取后面，等于自己堵自己。</p>
+<p>分散发送让预取和数据流交错推进，既提前了足够的时间（约 2000 周期），又不影响当前 load。</p>`},
+{ch:5,tag:"计算",level:1,title:"四级存储：越近越快，也越小",
+lead:"L1 64 KiB 81.46 GB/s，L2 512 KiB 53.86，L3 32 MiB 19.13。带宽和容量反向。",
+body:`<div class="tbl"><table><tr><th>层级</th><th>容量</th><th>归属</th><th>读带宽</th></tr><tr><td>寄存器</td><td>32 × 128 bit</td><td>每核</td><td>—</td></tr><tr><td>L1</td><td>64 KiB</td><td>每核独占</td><td><b>81.46 GB/s</b></td></tr><tr><td>L2</td><td>512 KiB</td><td>每核独占</td><td>53.86 GB/s</td></tr><tr><td>L3</td><td>32 MiB</td><td>8 核共享</td><td>19.13 GB/s</td></tr></table></div>
+<p>1024³ 时 A+B+C = 12 MiB，只有 L3 放得下，所以数据几乎都从最慢的 L3 读。这就是「把矩阵切成小块，让正在算的块待在 L1/L2」的全部理由。</p>
+<div class="quickfig"><div class="figlabel">带宽从 L1 到 L3 掉了 4 倍，容量涨了 500 倍</div><div class="blocks"><div class="fill" style="flex:1">L1 81</div><div class="fill" style="flex:1;opacity:.75">L2 54</div><div class="fill" style="flex:1;opacity:.5">L3 19</div><div class="grey" style="flex:1">DDR 更低</div></div></div>
+<div class="tip">这几个数不用背精确值，记住「L1 &gt; L2 &gt; L3 &gt; 内存」和数量级（几十 GB/s）即可。真正要背的是 64 B 的 cache line。</div>`,
+q:"12 MiB 的工作集主要落在哪一级？为什么必须分块？",
+a:`<p>L2 只有 512 KiB，装不下 12 MiB，所以主要落在共享的 <b>L3</b>（32 MiB）。</p>
+<p>L3 带宽只有 19.13 GB/s，比 L1 慢 4 倍，数据反复从 L3 搬会拖住计算。分块把工作集切到 192 KiB 塞进 L2，让块内数据在 L1/L2 反复命中。</p>`},
+{ch:5,tag:"计算",level:1,title:"IPC 与计算上限：8 个周期怎么来的",
+lead:"一条 FMLA 做 8 次运算；41.6 ÷ 2.6 GHz ÷ 8 = 每周期 2 条。",
+body:`<p>IPC = 指令条数 ÷ 周期数，衡量「每个周期平均走完几条指令」。</p>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">FMLA 的 IPC = 41.6×10⁹ ÷ 2.6×10⁹ ÷ 8 = <b>2 条/周期</b><br>（8 = 4 lane × 2 FLOP）</div>
+<p>鲲鹏 920 是超标量 + 乱序执行，每周期能发射多条，所以 IPC 可以到 2。5 级流水线（IF/ID/EX/MEM/WB）稳定后每周期有一条走完，那只是 IPC=1 的基准情形。</p>
+<p><b>用到微内核上</b>：4×16 每走一步 k 有 16 条 FMLA，理论下限 = 16 ÷ 2 = <b>8 个周期</b>。实测 8.59，差的那 0.59 是 A/B 的 load、C 的 store 和固定开销。</p>
+<div class="tbl"><table><tr><th>部分</th><th>周期/k</th></tr><tr><td>16 条 FMLA（理想）</td><td>8.00</td></tr><tr><td>FMLA 以外的固定开销</td><td>+0.26</td></tr><tr><td>A、B 的 load</td><td>+0.31</td></tr><tr><td>C 的 store</td><td>+0.07</td></tr><tr><td>实测合计</td><td>8.59</td></tr></table></div>`,
+q:"4×16 微内核一步 k 有 16 条 FMLA，理论最少几个周期？实测 8.12 说明什么？",
+a:`<p>16 ÷ 2 = <b>8 个周期</b>。</p>
+<p>实测流水版 8.12，已经很接近理论上限，剩下的 0.12 是 load/store 与固定开销。再想提升只能改微内核形状或提高 IPC，光调循环没用。</p>`},
+{ch:5,tag:"计算",level:1,title:"时间都花在哪：微内核占 96%",
+lead:"57.91 ms 里打包只占 1.42 ms，优化微内核才是主线。",
+body:`<div class="tbl"><table><tr><th>部分</th><th>耗时</th><th>占比</th><th>怎么测</th></tr><tr><td>打包 B</td><td>0.82 ms</td><td>1.4%</td><td>pack_B 前后计时</td></tr><tr><td>打包 A</td><td>0.60 ms</td><td>1.0%</td><td>pack_A 前后计时</td></tr><tr><td>微内核</td><td>55.60 ms</td><td><b>96.0%</b></td><td>总时间减其余部分</td></tr><tr><td>其他</td><td>0.89 ms</td><td>1.5%</td><td>微内核换空函数再测</td></tr><tr><td>合计</td><td>57.91 ms</td><td>100%</td><td>37.09 GFLOPS</td></tr></table></div>
+<p>「其他」= C 清零、五层循环、C 预取、尾块拷贝。</p>
+<div class="tip">这张表是回答「优化该往哪投」的标准依据：打包只占 2.4%，所以打包优化（NEON 打包）只涨 3.2%；微内核占 96%，所以流水一步就涨 27.9%。<b>先测量，再优化。</b></div>`,
+q:"57.91 ms 里打包一共占多少毫秒、多少比例？这说明优化重点在哪？",
+a:`<p>0.82 + 0.60 = <b>1.42 ms</b>，占 1.42 ÷ 57.91 ≈ <b>2.4%</b>。</p>
+<p>说明重点在微内核（96%）。把打包优化到零，最多也就快 2.4%；微内核每步省 1 个周期，收益都比这大。</p>`},
+{ch:6,tag:"填空",level:1,title:"CISC 与 RISC：五条对比",
+lead:"RISC 指令少、定长、Load/Store、硬布线、CPI 接近 1。",
+body:`<div class="tbl"><table><tr><th>类别</th><th>CISC</th><th>RISC</th></tr><tr><td>指令数量</td><td>很多，通常 &gt; 200</td><td>较少，通常 &lt; 100</td></tr><tr><td>编码长度</td><td>可变，1–15 字节</td><td>固定，通常 4 字节</td></tr><tr><td>寻址方式</td><td>复杂多样</td><td>简单</td></tr><tr><td>运算对象</td><td>可对存储器直接运算</td><td>只对寄存器，Load/Store 结构</td></tr><tr><td>控制方式</td><td>微程序控制，CPI &gt; 5</td><td>硬接线控制，CPI 接近 1，可 &lt; 1</td></tr></table></div>
+<div class="formula" style="font:13.5px/2 Consolas,monospace;color:#0f574b;background:#eff8f3;padding:10px 14px;border-radius:9px">CPU 时间 = 指令条数 IC × 平均周期数 CPI × 时钟周期</div>
+<p>RISC 的设计思路不是减少指令条数，而是减小 CPI：IC 大约多 40%，时钟周期差不多，但 CPI 小 30%，超标量和流水线还能让 CPI &lt; 1，乘起来反而更快。</p>
+<div class="tip">ARM 是典型 RISC：大的统一寄存器文件、Load/Store 结构、简单寻址、定长指令域、每条指令可条件执行。</div>`,
+q:"RISC 的指令条数比 CISC 多，为什么总时间反而可能更短？",
+a:`<p>看 CPU 时间的三个因子：IC 大约多 40%，时钟周期两者相当，但 CPI 小约 30%，而且超标量、流水线可以让 CPI 小于 1。</p>
+<p>IC 涨 1.4 倍、CPI 降到 0.7 以下，乘积就小于 1，总时间更短。所以 RISC 的目标是「减小 CPI」，不是「减少指令条数」。</p>`},
+{ch:6,tag:"选择",level:1,title:"冯·诺依曼 vs 哈佛：差在存储器分不分家",
+lead:"哈佛把指令和数据分开存，可以同时取指和取数。ARM9 用分离 cache。",
+body:`<div class="tbl"><table><tr><th></th><th>冯·诺依曼</th><th>哈佛</th></tr><tr><td>存储器</td><td>指令和数据共用一套，统一编址</td><td>指令存储器、数据存储器分开</td></tr><tr><td>总线</td><td>一套，取指和取数要抢</td><td>分开，可同时进行</td></tr><tr><td>位宽</td><td>必须一致</td><td>可以不同（如指令 14 位、数据 8 位）</td></tr><tr><td>优点</td><td>结构简单、成本低</td><td>吞吐率高、执行效率高</td></tr></table></div>
+<div class="tbl"><table><tr><th>内核</th><th>结构</th><th>流水线级数</th></tr><tr><td>ARM7</td><td>冯·诺依曼</td><td>3</td></tr><tr><td>ARM9 / 10 / 11</td><td>哈佛</td><td>5 / 6 / 8</td></tr></table></div>
+<p>ARM920T 内部有<b>独立的指令 cache 和数据 cache</b>，允许同时取指和读写数据，这就是哈佛结构在 cache 层的体现。</p>
+<div class="warn">哈佛 cache 的代价：程序若通过写指令来改自己的代码，两个 cache 要同时刷新，还要权衡指令/数据 cache 的容量比例。</div>`,
+q:"ARM9 属于哪种结构？在芯片上具体体现在哪里？",
+a:`<p><b>哈佛结构</b>。</p>
+<p>体现在 ARM920T 有分离的指令 cache 和数据 cache，两条通路可以同时工作：一边取指、一边读写数据，不必抢同一套总线。</p>`},
+{ch:6,tag:"画图",level:1,title:"流水线与 PC：为什么是 +8",
+lead:"ARM7 三级，ARM9 五级；PC 指向正在取指的指令，等于当前执行地址 +8。",
+body:`<div class="tbl"><table><tr><th>内核</th><th>级数</th><th>阶段</th></tr><tr><td>ARM7</td><td>3</td><td>取指 Fetch / 译码 Decode / 执行 Execute</td></tr><tr><td>ARM9</td><td>5</td><td>+ 访存 Memory / 写回 Write</td></tr><tr><td>ARM10</td><td>6</td><td>+ 发送 Issue</td></tr><tr><td>ARM11</td><td>8</td><td>双级取指 + 转换</td></tr></table></div>
+<div class="quickfig"><div class="figlabel">ARM 状态，五级流水线同一时刻的三条指令</div><div class="blocks"><div class="fill" style="flex:1">PC−8<br>正在执行</div><div class="edge" style="flex:1">PC−4<br>正在译码</div><div class="waste" style="flex:1">PC<br>正在取指</div></div></div>
+<p>因为取指领先执行两条指令（每条 4 字节），所以读 PC 得到的是「当前执行指令地址 + 8」。ARM 指令按字对齐，PC 最低两位恒为 0。</p>
+<div class="warn">写 PC 就是跳转。V4 及以上版本要求写入值最低两位为 0，否则结果不可预测。用 STR/STM 保存 PC 时偏移可能是 +8 或 +12，取决于芯片，所以尽量别这么干。</div>`,
+q:"正在执行地址 0x1000 处的指令时，读 PC 得到多少？为什么？",
+a:`<p><b>0x1008</b>。</p>
+<p>五级流水线里取指领先执行两级，每条 ARM 指令 4 字节，所以 PC = 当前执行地址 + 2×4 = +8。三级流水线（ARM7）同理是 +8，因为取指同样领先两条。</p>`},
+{ch:6,tag:"填空",level:1,title:"七种工作模式：只有 usr 不是特权",
+lead:"usr、sys、fiq、irq、svc、abt、und。除用户模式外都是特权模式。",
+body:`<div class="tbl"><table><tr><th>模式</th><th>缩写</th><th>怎么进入</th><th>M[4:0]</th></tr><tr><td>用户</td><td>usr</td><td>正常程序执行，<b>不能直接切到别的模式</b></td><td>10000</td></tr><tr><td>系统</td><td>sys</td><td>特权任务，与 usr 共用寄存器组</td><td>11111</td></tr><tr><td>快中断</td><td>fiq</td><td>FIQ 异常响应</td><td>10001</td></tr><tr><td>中断</td><td>irq</td><td>IRQ 异常响应</td><td>10010</td></tr><tr><td>管理</td><td>svc</td><td>复位、SWI 响应</td><td>10011</td></tr><tr><td>中止</td><td>abt</td><td>存储器访问失败</td><td>10111</td></tr><tr><td>未定义</td><td>und</td><td>未定义指令异常</td><td>11011</td></tr></table></div>
+<p>除 usr 外六种都是<b>特权模式</b>，可以自由切换模式、访问受保护资源。其中 fiq、irq、svc、abt、und 又叫<b>异常模式</b>，可以由特定异常进入。</p>
+<div class="warn">两个容易错的点：① <b>sys 不是异常模式</b>，它只能由程序切换进入；② usr 和 sys 使用<b>完全相同</b>的寄存器组，区别只在特权。</div>`,
+q:"七种模式里哪些是异常模式？哪两种不能由异常进入？",
+a:`<p>异常模式有五个：<b>fiq、irq、svc、abt、und</b>。</p>
+<p>不能由异常进入的是 <b>usr 和 sys</b>：用户模式只能靠程序主动切换（而且它自己不能直接切），系统模式由特权代码切换进入。</p>`},
+{ch:6,tag:"填空",level:1,title:"37 个寄存器：31 通用 + 6 状态",
+lead:"R13=SP、R14=LR、R15=PC；R8–R12 有 FIQ 影子，R13/R14 各 6 组。",
+body:`<div class="tbl"><table><tr><th>寄存器</th><th>别名</th><th>分组情况</th></tr><tr><td>R0–R7</td><td>—</td><td>所有模式共用同一份，不分组</td></tr><tr><td>R8–R12</td><td>—</td><td>各 2 组：普通一组 + FIQ 一组</td></tr><tr><td>R13</td><td>SP 堆栈指针</td><td>6 组：usr/sys 共用 1 组 + 5 个异常各 1 组</td></tr><tr><td>R14</td><td>LR 链接寄存器</td><td>6 组，同上</td></tr><tr><td>R15</td><td>PC 程序计数器</td><td>所有模式共用</td></tr><tr><td>CPSR</td><td>当前状态</td><td>1 个</td></tr><tr><td>SPSR</td><td>保存状态</td><td>5 个，每个异常模式一个</td></tr></table></div>
+<p>合计：31 个通用（含分组副本）+ 6 个状态（1 CPSR + 5 SPSR）= <b>37</b>。</p>
+<p><b>R14 的两个用途</b>：① 子程序调用时保存返回地址（BL 指令自动写入）；② 异常发生时保存异常返回地址（可能有小常量偏移）。</p>
+<div class="warn">R14 的坑：IRQ 处理程序里再开中断造成嵌套，R14_irq 会被新的返回地址覆盖。解决办法是进中断先把 R14 入栈，或切到别的模式。</div>`,
+q:"为什么 FIQ 模式要给 R8–R12 单独配一组寄存器？",
+a:`<p>FIQ 要求<b>快速响应</b>。有了自己的一组 R8–R12（加上 R13_fiq、R14_fiq），进中断时不必把用到的通用寄存器压栈保存，直接用自己的副本，省掉大量访存，上下文切换更快。</p>
+<p>这也是 FIQ 优先级高于 IRQ 的原因之一。</p>`},
+{ch:6,tag:"填空",level:1,title:"CPSR：四个标志位 + 五个控制位",
+lead:"31–28 是 N Z C V，7 是 I，6 是 F，5 是 T，4–0 是 M[4:0]。",
+body:`<div class="quickfig"><div class="figlabel">CPSR 位布局（高位在左）</div><div class="blocks"><div class="edge" style="flex:4">31–28　N Z C V<br>条件标志</div><div class="grey" style="flex:3">27–8　保留</div><div class="fill" style="flex:1">7 I</div><div class="fill" style="flex:1">6 F</div><div class="waste" style="flex:1">5 T</div><div class="edge" style="flex:5">4–0　M[4:0] 模式</div></div></div>
+<div class="tbl"><table><tr><th>位</th><th>含义</th><th>置位时</th></tr><tr><td>N</td><td>负 / 小于</td><td>结果为负（最高位为 1）</td></tr><tr><td>Z</td><td>零</td><td>结果为 0，通常表示比较「相等」</td></tr><tr><td>C</td><td>进位 / 借位</td><td>加法最高位进位；减法为<b>无借位</b>时 C=1</td></tr><tr><td>V</td><td>溢出</td><td>有符号运算溢出</td></tr><tr><td>I</td><td>IRQ 禁止</td><td>IRQ 被屏蔽</td></tr><tr><td>F</td><td>FIQ 禁止</td><td>FIQ 被屏蔽</td></tr><tr><td>T</td><td>状态位</td><td>1 = Thumb 状态，0 = ARM 状态</td></tr><tr><td>M[4:0]</td><td>模式位</td><td>决定七种工作模式之一</td></tr></table></div>
+<div class="warn">C 位反直觉：<b>减法时 C=1 表示「没有借位」</b>。例如 5−3 没借位，C=1；3−5 有借位，C=0。别按加法的直觉套。</div>
+<p>进入异常时，硬件把 CPSR 复制到对应异常模式的 SPSR；退出时再把 SPSR 写回 CPSR，恢复原来的 I/F/T 和模式位。</p>`,
+q:"CPSR 中 I=1、F=1、T=0、M[4:0]=10011，说明处理器处在什么状态？",
+a:`<p>I=1 禁止 IRQ，F=1 禁止 FIQ，T=0 处于 <b>ARM 状态</b>，M=10011 是 <b>管理模式（svc）</b>。</p>
+<p>这正是复位后的初始状态：管理模式、两种中断都屏蔽、跑 ARM 指令。</p>`},
+{ch:6,tag:"填空",level:1,title:"七种异常与向量表",
+lead:"0x00 复位、0x04 未定义、0x08 SWI、0x0C 预取中止、0x10 数据中止、0x18 IRQ、0x1C FIQ。",
+body:`<div class="tbl"><table><tr><th>异常</th><th>产生原因</th><th>进入模式</th><th>向量地址</th></tr><tr><td>复位 Reset</td><td>上电或按复位键</td><td>svc</td><td>0x00000000</td></tr><tr><td>未定义指令</td><td>执行了无法识别的指令</td><td>und</td><td>0x00000004</td></tr><tr><td>软件中断 SWI</td><td>执行 SWI 指令</td><td>svc</td><td>0x00000008</td></tr><tr><td>指令预取中止</td><td>取指时存储器访问失败</td><td>abt</td><td>0x0000000C</td></tr><tr><td>数据中止</td><td>访存数据时失败</td><td>abt</td><td>0x00000010</td></tr><tr><td>IRQ</td><td>nIRQ 引脚外部中断</td><td>irq</td><td><b>0x00000018</b></td></tr><tr><td>FIQ</td><td>nFIQ 引脚快速中断</td><td>fiq</td><td>0x0000001C</td></tr></table></div>
+<div class="warn">表中<b>没有 0x14</b>，这一格是保留的，IRQ 直接跳到 0x18。这是最爱出的坑，背表时要把空档一起记住。高地址向量版只是把 0x0000 换成 0xFFFF，低 4 位不变。</div>
+<p><b>优先级</b>（高 → 低）：复位 &gt; 数据中止 &gt; FIQ &gt; IRQ &gt; 预取中止 &gt; 未定义 &gt; SWI。</p>
+<div class="tip">七个异常里只有复位和数据中止排在最前面，其余按「越紧急越靠前」记：FIQ 比 IRQ 快，所以排在 IRQ 前。</div>`,
+q:"IRQ 的向量地址是多少？为什么不是 0x14？",
+a:`<p><b>0x00000018</b>。</p>
+<p>0x14 这一格在 ARM 的向量表里是<b>保留未使用</b>的，历史上留给未来的异常类型。所以 IRQ 跳过它排在 0x18，FIQ 紧随其后在 0x1C。</p>`},
+{ch:6,tag:"简答",level:1,title:"异常的进入、返回与优先级",
+lead:"进入四步：存 LR、存 SPSR、改模式、跳向量。返回靠 SPSR→CPSR、LR→PC。",
+body:`<p><b>进入异常（硬件自动做四件事）</b>：</p>
+<ol><li>把返回地址存入对应模式的 R14（ARM 状态 +4 或 +8，Thumb 状态 +2/+4/+8，取决于异常类型）</li><li>把 CPSR 复制到对应模式的 SPSR</li><li>强制设置 CPSR 的模式位</li><li>强制 PC 从该异常的向量地址取指</li></ol>
+<p>同时置位 I 位（屏蔽 IRQ），防止异常无限嵌套。<b>异常总是在 ARM 状态处理</b>：Thumb 下发生异常，跳向量时自动切回 ARM。</p>
+<p><b>返回（软件做三步）</b>：LR 减偏移后写 PC、SPSR 写回 CPSR、清中断禁止位。</p>
+<div class="tbl"><table><tr><th>异常</th><th>返回指令</th><th>偏移</th></tr><tr><td>SWI</td><td><code>MOVS PC, R14_svc</code></td><td>无</td></tr><tr><td>未定义指令</td><td><code>MOVS PC, R14_und</code></td><td>无</td></tr><tr><td>预取中止</td><td><code>SUBS PC, R14_abt, #4</code></td><td>−4</td></tr><tr><td>数据中止</td><td><code>SUBS PC, R14_abt, #8</code></td><td>−8</td></tr><tr><td>IRQ / FIQ</td><td><code>SUBS PC, R14_irq/#4 / R14_fiq, #4</code></td><td>−4</td></tr></table></div>
+<pre><code>SUB   LR, LR, #4            ; 算返回地址
+STMFD SP!, {R0-R3, LR}      ; 保存用到的寄存器
+...
+LDMFD SP!, {R0-R3, PC}^     ; ^ 表示同时恢复 CPSR</code></pre>`,
+q:"数据中止为什么返回时要减 8，而 IRQ 只减 4？",
+a:`<p>因为 LR 里保存的地址含义不同。</p>
+<p>数据中止保存的是「产生中止的那条 load/store 指令地址 +8」，所以要减 8 才回到那条指令，重新执行它。</p>
+<p>IRQ 保存的是「被中断而没执行的那条指令地址 +4」，减 4 就回到那条指令继续。预取中止同理是 +4 减 4。</p>`},
+{ch:6,tag:"选择",level:1,title:"复位与 Thumb 切换",
+lead:"复位 → svc 模式、I=F=1、T=0、PC=0；BX 目标地址 bit0=1 进 Thumb。",
+body:`<p><b>复位时硬件做的五件事</b>：</p>
+<ol><li>M[4:0] 强制为 10011（管理模式 svc）</li><li>置位 I 和 F（屏蔽两种中断）</li><li>清零 T（进入 ARM 状态）</li><li>PC 强制从 0x00000000 取指</li><li>回到 ARM 状态恢复执行</li></ol>
+<p><b>Thumb 模式</b>：32 位体系结构上的 16 位指令集，代码密度约为 ARM 的一半，性能损失约 10%。适合有存储限制、性能要求不极端的场合。上电复位时一定从 ARM 状态开始。</p>
+<pre><code>; ARM → Thumb
+LDR  R0, =Label+1     ; 最低位为 1 表示目标状态是 Thumb
+BX   R0
+; Thumb → ARM
+LDR  R0, =Label       ; 最低位为 0 表示 ARM
+BX   R0</code></pre>
+<div class="tip">BX 用目标地址的 <b>bit0 当状态标志</b>，不是地址的一部分（指令本来就半字/字对齐）。这是很常见的填空点。</div>`,
+q:"LDR R0,=Label+1 后 BX R0，处理器会怎样？为什么加 1？",
+a:`<p>切换到 <b>Thumb 状态</b>，从 Label 处开始执行 16 位指令。</p>
+<p>加 1 是为了把目标地址的最低位设成 1，作为状态标志告诉 BX「切 Thumb」。bit0=0 则保持/切回 ARM 状态。</p>`},
+{ch:7,tag:"填空",level:2,title:"嵌入式系统的定义与组成（可跳）",
+lead:"以应用为中心、软硬件可裁剪、对功能/可靠性/成本/体积/功耗有严格要求的专用计算机系统。",
+body:`<p>定义：「以应用为中心、以计算机技术为基础，软硬件可裁剪，对功能、可靠性、成本、体积、功耗和应用环境有特殊要求的<b>专用计算机系统</b>。」</p>
+<div class="tbl"><table><tr><th>层</th><th>内容</th></tr><tr><td>功能层</td><td>应用程序</td></tr><tr><td>软件层</td><td>文件系统、图形用户接口、协议栈、RTOS</td></tr><tr><td>中间层</td><td>BSP / HAL 硬件抽象层、板级支持包</td></tr><tr><td>硬件层</td><td>嵌入式微处理器、存储器（ROM/SDRAM）、A/D、D/A、I/O、调试接口</td></tr></table></div>
+<div class="tip">「软硬件可裁剪」是定义里最关键的四个字，考填空基本就考这个。</div>`,
+q:"嵌入式系统与通用计算机最本质的区别是什么？",
+a:`<p>它是<b>专用</b>系统：为特定应用设计，软硬件可裁剪，对功能、可靠性、成本、体积、功耗有严格约束。通用计算机追求通用性和性能，嵌入式追求在约束下完成特定任务。</p>`},
+{ch:7,tag:"填空",level:2,title:"处理器分类：MPU / MCU / DSP / SoC（可跳）",
+lead:"MCU（单片机）占约 70% 市场；SoC 把处理器核和各种接口集成到一颗芯片。",
+body:`<div class="tbl"><table><tr><th>类型</th><th>特点</th><th>代表</th></tr><tr><td>MPU 微处理器</td><td>只做 CPU，需外接存储和外设</td><td>ARM 系列、MIPS、PowerPC</td></tr><tr><td>MCU 微控制器</td><td>单片化，片内集成 ROM/RAM/定时器/看门狗/A-D，<b>占约 70% 市场</b></td><td>8051、MCS-96、C166</td></tr><tr><td>DSP</td><td>为数字滤波、FFT、谱分析优化，编译效率高</td><td>TMS320、DSP56000</td></tr><tr><td>SoC</td><td>基于 IP 核，把 CPU、DSP、USB、以太网等集成到一颗芯片</td><td>TriCore、Smart XA</td></tr></table></div>
+<p>IP 核分三种：软核（可综合的 HDL 代码）、固核（部分优化）、硬核（已布局布线）。</p>
+<p><b>RTOS 分类</b>：按实时性分硬实时（VxWorks）、软实时（WinCE、RTLinux）、无实时（Linux）；按内核结构分微内核（QNX、VxWorks、Symbian）、单体内核（Linux、UNIX）、混合内核（WinCE）。</p>`,
+q:"MCU 和 SoC 的核心区别是什么？",
+a:`<p>MCU 是把 CPU、存储、定时器、I/O 等<b>必要外设</b>集成到一颗芯片，强调单片化、低成本、适合控制。</p>
+<p>SoC 是基于 IP 核的<b>系统级集成</b>，可以把多个处理器核（ARM、DSP）、通信接口（USB、以太网、蓝牙）都放进去，强调完整系统和高集成度。</p>`}
+];
+const paths={list:'M9 5h12M9 12h12M9 19h12M2 5l1 1 2-3M2 12l1 1 2-3M2 19l1 1 2-3',play:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z',paper:'M6 3h9l4 4v14H5V3Zm8 0v6h5M9 13h6m-6 4h4',star:'m12 2 3.1 6.4 7 1.1-5 4.9 1.1 7L12 18l-6.2 3.4 1.1-7-5-4.9 7-1.1Z',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',expand:'M7 8l5-5 5 5M7 16l5 5 5-5',down:'m6 9 6 6 6-6',check:'M5 12l4 4L19 6',lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z'};
+const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="'+paths[n]+'"/></svg>';
+const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),el=id=>document.getElementById(id),show=(t,v)=>t.hidden=!v;
+$$('[data-ico]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.ico)));
+el('lens').innerHTML=icon('lens');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=c=>String(c).padStart(2,'0'),chTitle=c=>'L'+num(c)+' '+chapters[c][0];
+data.forEach((r,i)=>{r.id='d'+i;r.text=r.title+r.lead+r.q+r.a+r.body});
+let S={done:{},stars:{},last:1,timer:{left:5400,until:0}};
+const KEY='suat.embedded.final.2026.v1';
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function prose(s){return '<div class="prose">'+s+'</div>'}
+const tags=['全部','计算','画图','简答','填空','选择'];
+const hasCore=c=>data.some(r=>r.ch===c&&r.level===1);
+let chapter=chs.includes(S.last)?S.last:1,level=hasCore(chapter)?1:0,tag='全部',marked=false,todo=false,recall=false,opening=new Set(),revealed=new Set(),matched=[];
+function updateSide(){
+ const group=data.filter(r=>!level||r.level===1),n=group.filter(r=>S.done[r.id]).length,pr=Math.round(n/group.length*100);
+ el('progressPct').textContent=pr+'%';el('progressBar').style.width=pr+'%';
+ el('progressText').textContent='已掌握 '+n+' / '+group.length+(level?' 个核心要点':' 个要点');
+ let cur=el('search').value.trim()?0:chapter;
+ el('chapters').innerHTML=[0,...chs].map(c=>{let a=data.filter(r=>(!c||c===r.ch)&&(!level||(c&&!hasCore(c))||r.level===1));return '<button class="chbtn '+(cur==c?'on':'')+'" data-ch="'+c+'" aria-pressed="'+(c===cur)+'"><i>'+(c?'L'+num(c):icon('grid'))+'</i>'+(c?chapters[c][0]:'全部章节')+'<span class="count">'+a.filter(r=>S.done[r.id]).length+'/'+a.length+'</span></button>'}).join('');
+ el('marked').innerHTML=icon('star')+'星标 '+data.filter(r=>S.stars[r.id]).length;
+ ['marked','todo','recall'].forEach((k,i)=>el(k).classList.toggle('active',[marked,todo,recall][i]));
+ $$('#levels button').forEach(b=>{let on=+b.dataset.l===level;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ el('tags').innerHTML=tags.map(t=>'<button class="'+(t==tag?'on':'')+'" aria-pressed="'+(t==tag)+'" data-tag="'+t+'">'+t+'</button>').join('');
+}
+function expandLabel(){el('expand').disabled=!matched.length;el('expand').innerHTML=icon('expand')+(matched.length&&matched.every(r=>opening.has(r.id))?'全部收起':'全部展开')}
+const firstOf={};data.forEach(r=>{if(!firstOf[r.ch])firstOf[r.ch]=r.id});
+const labOf={1:0,2:1,4:2,6:3};
+function extra(r){
+ return firstOf[r.ch]===r.id&&labOf[r.ch]!=null?'<button class="toLab" data-lab="'+labOf[r.ch]+'">'+icon('play')+'试一试 · '+labs[labOf[r.ch]]+' →</button>':'';
+}
+function card(r){
+ let i=r.id,op=opening.has(i),done=!!S.done[i],fav=!!S.stars[i];
+ return '<section class="card '+(op?'open':'')+'" data-id="'+i+'"><div class="topicTop"><button class="check '+(done?'yes':'')+'" aria-label="已掌握" aria-pressed="'+done+'" title="标为已掌握">'+(done?icon('check'):'')+'</button><button class="topic" aria-expanded="'+op+'"><span class="topicTitle">'+esc(r.title)+'<span class="pill">'+r.tag+'</span>'+(r.level===2?'<span class="pill dim">补充</span>':'')+'</span><span class="lead" '+(recall&&!op?'hidden':'')+'>'+esc(r.lead)+'</span></button><button class="star '+(fav?'yes':'')+'" title="星标" aria-label="星标" aria-pressed="'+fav+'">'+icon('star')+'</button><button class="fold" aria-label="展开或收起" aria-expanded="'+op+'">'+icon('down')+'</button></div><div class="detail" '+(op?'':'hidden')+'>'+prose(r.body)+extra(r)+'<div class="self"><p><b class="idnum">'+(r.tag==='计算'?'例题':'自测')+'</b>'+esc(r.q)+'</p><details '+(revealed.has(i)?'open':'')+'><summary>查看解答</summary>'+prose(r.a)+'</details></div></div></section>';
+}
+function renderList(){
+ let q=el('search').value.trim().toLowerCase(),c=q?0:chapter;
+ matched=data.filter(r=>(!c||r.ch===c)&&(level===0||r.level===1)&&(!marked||S.stars[r.id])&&(!todo||!S.done[r.id])&&(tag==='全部'||tag===r.tag)&&(!q||r.text.toLowerCase().includes(q)));
+ updateSide();expandLabel();
+ let cap=q?'搜索结果':c?'<span>L'+num(c)+'</span>'+chapters[c][0]:'全部章节';
+ let intro=recall?'只看标题，先口述结论，再点开核对。':q?'搜索覆盖七章全部内容，清空关键词返回原章节。':c?chapters[c][1]:'按章节排列。点标题看讲解，点方框记已掌握。标「补充」的来不及可跳。';
+ el('caption').innerHTML='<div class="caprow"><h2>'+cap+'<small class="mini">'+matched.length+' 项</small></h2>'+(c?'<button class="textbtn" id="golab">'+icon('play')+'本讲演算</button>':'')+'</div><p class="subcap">'+intro+'</p>';
+ let old=0,cnt=0;
+ el('cards').innerHTML=matched.map(r=>{let head=!c&&old!==r.ch?'<h3 class="subgroup" style="font-size:15px;color:#237a68;font:700 13px/1.6 Consolas,monospace;letter-spacing:1px;margin:18px 0 8px">'+chTitle(r.ch)+'</h3>':'';old=r.ch;return head+card(r)}).join('')||'<div class="empty box"><p>'+(marked?'当前筛选下没有星标':'当前筛选下没有条目')+'</p><p class="hint">试试切到「全部要点」，或清空搜索。</p></div>';
+ el('listEnd').innerHTML=matched.length&&c?'<div style="margin-top:18px"><button class="btn" id="nextCh">'+(c===7?'回到 L01':'下一章　'+chTitle(c+1))+' →</button></div>':'';
+}
+function headScroll(){el('listPanel').scrollIntoView({block:'start'})}
+function goChapter(c){chapter=c;if(c&&!hasCore(c))level=0;if(c)S.last=c;save();el('search').value='';opening.clear();renderList();if(el('listPanel').getBoundingClientRect().top<60||innerWidth<860)headScroll()}
+el('chapters').onclick=e=>{let b=e.target.closest('[data-ch]');if(b)goChapter(+b.dataset.ch)};
+el('levels').onclick=e=>{if(e.target.dataset.l!=null){level=+e.target.dataset.l;if(level&&chapter&&!hasCore(chapter))chapter=0;renderList()}};
+el('tags').onclick=e=>{if(e.target.dataset.tag){tag=e.target.dataset.tag;renderList()}};
+el('search').oninput=()=>{if(el('search').value.trim()){level=0;tag='全部';marked=todo=false}renderList()};
+el('search').onkeydown=e=>{if(e.key==='Escape'){el('search').value='';renderList()}};
+el('marked').onclick=()=>{marked=!marked;if(marked){chapter=0;level=0;tag='全部';el('search').value='';todo=false}renderList();headScroll()};
+el('todo').onclick=()=>{todo=!todo;renderList();headScroll()};
+el('recall').onclick=()=>{recall=!recall;opening.clear();revealed.clear();renderList()};
+el('expand').onclick=()=>{if(matched.every(r=>opening.has(r.id)))opening.clear();else matched.forEach(r=>opening.add(r.id));renderList()};
+el('cards').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'){let id=e.target.closest('.card')?.dataset.id;if(id)revealed[e.target.open?'add':'delete'](id)}},true);
+el('listPanel').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lab!=null){lab=+b.dataset.lab;location.hash='lab';return}
+ if(b.id==='nextCh'){tag='全部';goChapter(chapter===7?1:chapter+1)}
+ if(b.id==='golab'){lab=Math.min(chapter-1,3);location.hash='lab'}
+ let a=b.closest('.card');if(!a)return;let i=a.dataset.id;
+ if(b.matches('.check,.star')){
+  let st=b.matches('.check')?S.done:S.stars;st[i]=!st[i];save();
+  if((b.matches('.check')&&todo)||(b.matches('.star')&&marked)){renderList();return}
+  b.classList.toggle('yes',st[i]);b.setAttribute('aria-pressed',st[i]);if(st===S.done)b.innerHTML=st[i]?icon('check'):'';updateSide();
+ }else if(b.matches('.topic,.fold')){
+  let op=a.classList.toggle('open');opening[op?'add':'delete'](i);
+  a.querySelectorAll('[aria-expanded]').forEach(t=>t.setAttribute('aria-expanded',op));
+  show(a.querySelector('.detail'),op);show(a.querySelector('.lead'),!recall||op);expandLabel();
+ }
+});
+const blanks=[
+[0,"峰值 GFLOPS 公式里最后乘的那个 2，表示 ____。","FMA 一次乘加算 2 次浮点运算|一次乘加两次运算|乘加各一次|1 次乘 1 次加|乘和加各一次|2 次浮点运算","一条 FMA 做 a×b+c：一次乘、一次加，共 2 次浮点运算。"],
+[1,"64 位位宽换算成字节是 ____ B。","8|八","位宽除以 8 才是字节数。不除，算出来是 Gb/s。"],
+[5,"把标量复制 4 份、用于向量累加器清零的 NEON intrinsic 是 ____。","vdupq_n_f32|vdupq|vdupq_n|vdup_n_f32","dup 复制，q 表示 128 位，f32 是数据类型。"],
+[5,"把 4 个 lane 横向相加成一个标量的 intrinsic 是 ____。","vaddvq_f32|vaddvq|vaddv","addv = across vector，跨 lane 相加。FMA 只做逐 lane 累加。"],
+[10,"cache line 为 64 B，能装 ____ 个 float。","16|十六","64 ÷ 4 = 16。这是 1/16 利用率的来源。"],
+[11,"ijk 顺序下，内层 k 每加 1，B[k][j] 的地址增加 ____（填符号和变量名）。","ldb|+ldb","跨一行，加 ldb。ikj 下才是 +1。"],
+[26,"ARM9 共有 ____ 个寄存器（含分组副本与状态寄存器）。","37|三十七","31 个通用 + 6 个状态（1 CPSR + 5 SPSR）。"],
+[28,"IRQ 的异常向量地址是 0x000000____。","18|0x18","0x14 保留未用，IRQ 在 0x18，FIQ 在 0x1C。"],
+[24,"ARM 状态读 PC，得到的是当前执行指令地址加 ____ 字节。","8|八","取指领先执行两条指令，每条 4 字节。"],
+[25,"管理模式的 M[4:0] 编码是 ____。","10011","usr 10000、fiq 10001、irq 10010、svc 10011、abt 10111、und 11011、sys 11111。"],
+[7,"向量循环结束后，尾部标量处理的起始下标是 n − ____。","n%4|n mod 4|n对4取余","n%4 为 0 时，尾部循环不执行。"],
+[14,"4×16 微内核一共占用 ____ 个向量寄存器（不含双缓冲）。","21|二十一","16 个 C 累加器 + 1 个 A + 4 个 B = 21，上限 32。"]
+];
+const choices=[
+[0,"某核 3.0 GHz，每周期发射 2 条 FMA，128 位 NEON 跑 FP32，峰值是多少？",["24 GFLOPS","48 GFLOPS","96 GFLOPS","12 GFLOPS"],1,"3.0×10⁹ × 2 × 4 × 2 = 48×10⁹ = 48 GFLOPS。"],
+[1,"DDR4-3200，64 位位宽，双通道，带宽是多少？",["25.6 GB/s","51.2 GB/s","102.4 GB/s","12.8 GB/s"],1,"3200 × 8 B × 2 = 51200 MB/s = 51.2 GB/s。"],
+[10,"ijk 顺序下，B 的每条 cache line 实际用上几个 float？",["16","8","4","1"],3,"B 按列读，每一步跨一行，一条 line 只用 1 个，利用率 1/16。"],
+[11,"改成 ikj 后，内层 j 每加 1，B[k][j] 的地址怎么变？",["+ldb，跨行","+1，沿行","不变","+4，固定偏移"],1,"内层变成 j，B 沿第 k 行顺序读，地址 +1，一条 line 用满 16 个。"],
+[12,"缓存分块的首要目的是什么？",["减少浮点运算量","提高数据局部性，把工作集放进 L1/L2","减少指令条数","提高主频"],1,"运算量 2MNK 不变，分块只改数据从哪一层来。"],
+[14,"4×16 微内核占用多少个向量寄存器？",["16","21","26","32"],1,"16 个 C + 1 个 A + 4 个 B = 21，还剩 11 个。"],
+[23,"ARM9 属于哪种存储器结构？",["冯·诺依曼","哈佛","混合","都不是"],1,"ARM9 有独立的指令 cache 和数据 cache，属哈佛结构。ARM7 才是冯·诺依曼。"],
+[26,"FIQ 模式独享 R8–R12 一组寄存器，目的是什么？",["省去入栈保存，加快响应","支持 Thumb 指令","扩大寻址范围","保存 CPSR"],0,"FIQ 要快，用自己的寄存器副本，不必压栈，上下文切换更快。"]
+];
+const written=[
+[6,"写出向量化点积的完整流程，并说明四条指令各自的顺序和位置。",["① 用 vdupq_n_f32 把 0 复制 4 份，sum 清零。","② 循环步长 4：vld1q_f32 读 a[i..i+3]，再读 b[i..i+3]。","③ vfmaq_f32 把 va×vb 按 lane 累加进 sum。","④ 循环结束后 vaddvq_f32 把 4 个 lane 横加成 result。","⑤ 尾巴从 n−(n%4) 开始用标量补算，累加到 result 后返回。"]],
+[11,"说明 ijk 与 ikj 两种循环顺序下 A、B、C 的访存路径，并解释为什么性能差 30 多倍。",["ijk：内层 k，A[i][k] 地址 +1 沿行；B[k][j] 地址 +ldb 跨行，每一步都跳，一条 cache line 只用 1 个数。","ikj：把 k 提到 j 外面，A 取成标量放寄存器；内层 j 使 B[k][j] 地址 +1 沿行，C 也沿行 +1。","B 的 cache line 利用率从 1/16 恢复到接近 100%，访存次数大降，所以性能 ×33.6。","总原则：必须保证连续顺序访存；只要触发 cache miss，性能一定差。"]],
+[29,"ARM 处理器进入异常时硬件做了哪四件事？异常返回时软件又做哪三件事？",["进入：① 把返回地址存入对应模式的 R14；② 把 CPSR 复制到 SPSR；③ 强制设置 CPSR 模式位；④ 强制 PC 从异常向量取指。同时置位 I 位防止嵌套。","返回：① LR 减去偏移后写入 PC；② SPSR 写回 CPSR；③ 清零入口置位的中断禁止标志。","偏移按类型不同：SWI/未定义不减，预取中止/IRQ/FIQ 减 4，数据中止减 8。"]],
+[0,"某核主频 3.0 GHz，每周期 2 条 FMA，NEON 128 位。分别求 FP32 和 FP64 的峰值算力。",["FP32：lane = 128÷32 = 4，峰值 = 3.0×10⁹ × 2 × 4 × 2 = 48 GFLOPS。","FP64：lane = 128÷64 = 2，峰值 = 3.0×2×2×2 = 24 GFLOPS。","位宽翻倍、lane 减半，峰值正好是一半。"]],
+[1,"一根 DDR4 内存，等效频率 3200 MT/s，位宽 64 bit，四通道。求单条和总带宽（GB/s）。",["单条 = 3200 × (64÷8) = 3200 × 8 = 25600 MB/s = 25.6 GB/s。","四通道 = 25.6 × 4 = 102.4 GB/s。","注意位宽先除 8；3200 已是等效频率，不要再乘 2。"]],
+[2,"1024×1024×1024 的 GEMM 用时 57.91 ms，峰值 41.6 GFLOPS。求实测 GFLOPS 和效率。",["运算量 = 2MNK = 2 × 1024³ = 2.147×10⁹ FLOP。","GFLOPS = 2.147×10⁹ ÷ 0.05791 ÷ 10⁹ = 37.09 GFLOPS。","效率 = 37.09 ÷ 41.6 ≈ 89%。"]],
+[6,"N = 8，a = b = (1,2,3,4,5,6,7,8)，求向量点积的 4 个 lane 值和最终 result。",["乘积 p = (1,4,9,16,25,36,49,64)。","lane0 = p0+p4 = 26；lane1 = p1+p5 = 40；lane2 = p2+p6 = 58；lane3 = p3+p7 = 80。","result = 26+40+58+80 = 204，等于 Σi²(i=1..8)。"]],
+[12,"1024³ 的 A、B、C 共占多少内存？按 128³ 分块后三块共多少？为什么能放进 L2？",["总工作集 = 4 B × 3 × 1024² = 12 MiB。","128³ 分块：每块 128×128×4 = 64 KiB，三块 192 KiB。","L2 有 512 KiB，192 KiB 放得下，所以块内数据能在 L2 反复命中。"]]
+];
+/* ================= 练习卷 ================= */
+const parts=['填空','选择','简答','计算'],limits=[0,12,20,23,28];
+const tests=[
+ ...blanks.map(([ref,q,ans,why])=>({ref,q,ans,why,type:0})),
+ ...choices.map(([ref,q,opts,idx,why])=>({ref,q,opts,ans:'ABCD'[idx],why,type:1})),
+ ...written.map(([ref,q,why],n)=>({ref,q,why,type:n<3?2:3}))
+];
+tests.forEach(t=>t.item=data[t.ref]);
+S.inputs=S.inputs||{};
+const norm=s=>s.replace(/\s/g,'').replace(/[，,。；;]/g,'').toUpperCase();
+function judge(i){const t=tests[i],a=(S.inputs[i]||'').trim();if(!a)return'未作答';if(t.type>1)return'自评';if(t.type===0)return t.ans.split('|').map(norm).includes(norm(a))?'正确':'请核对';return a===t.ans?'正确':'答错'}
+let checked=new Set();
+const ansText=t=>t.type===0?t.ans.split('|')[0]:t.type===1?'<b>'+t.ans+'</b> · '+esc(t.opts[t.ans.charCodeAt(0)-65]):'参考要点';
+const analysis=(t,practice=false)=>'<div class="analysis">'+(practice&&t.type<2?'':'<p>答案：'+ansText(t)+'</p>')+(t.type<2?'<p>'+esc(t.why)+'</p>':'<ol>'+t.why.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>')+'<button class="textbtn" data-revise="'+tests.indexOf(t)+'">回看 L'+num(t.item.ch)+' · '+esc(t.item.title)+' →</button></div>';
+function renderExam(){
+ const notice='<div class="notice">按老师划的重点自拟：填空 12、选择 8、简答 3、计算 5。单选题再点已选项可取消。客观题自动比对，简答与计算对照要点自评。同义答案请自行判断。</div>';
+ el('paper').innerHTML=notice+parts.map((p,j)=>{
+  const seg=tests.slice(limits[j],limits[j+1]);
+  return '<section class="part" id="p'+j+'"><div class="row"><h2>'+['一','二','三','四'][j]+'、'+p+'题</h2><span class="muted">'+seg.length+' 题</span></div>'+seg.map((t,n)=>{
+   const i=limits[j]+n,a=S.inputs[i]||'';
+   const body=t.type===0?'<input class="blank" type="text" placeholder="写下答案" autocomplete="off" value="'+esc(a)+'">'
+    :t.type===1?'<div class="opts">'+t.opts.map((x,k)=>'<label><input type="radio" name="q'+i+'" value="'+'ABCD'[k]+'" '+(a==='ABCD'[k]?'checked':'')+'><span>'+'ABCD'[k]+'. '+esc(x)+'</span></label>').join('')+'</div>'
+    :'<textarea rows="4" placeholder="写下思路或步骤，也可以先在纸上作答">'+esc(a)+'</textarea>';
+   return '<div class="question" id="q'+i+'" data-i="'+i+'"><div class="qhead"><span class="idnum">'+num(i+1)+'</span><b>'+esc(t.q)+'</b></div>'+body+'<div class="reviewline"><button class="textbtn" data-answer="'+i+'">核对答案</button><span></span></div><div class="sol" hidden>'+analysis(t,true)+'</div></div>';
+  }).join('')+'</section>';
+ }).join('');
+ checked.forEach(i=>toggleSol(i,true));
+ paperNav();tick();
+}
+function paperNav(){
+ el('paperNav').innerHTML=parts.map((p,j)=>{
+  const done=tests.slice(limits[j],limits[j+1]).filter((_,n)=>(S.inputs[limits[j]+n]||'').trim()).length;
+  return '<button class="chbtn" data-sec="'+j+'">'+p+'题<span class="count">'+done+' / '+(limits[j+1]-limits[j])+'</span></button>';
+ }).join('');
+ const total=tests.filter((_,i)=>(S.inputs[i]||'').trim()).length;
+ const right=tests.filter((t,i)=>t.type<2&&judge(i)==='正确').length;
+ el('result').textContent=checked.size===tests.length?'客观题匹配 '+right+' / 20。点击题号核对未匹配题，简答和计算请自评。':'已作答 '+total+' / 28 题，作答随输入保存。';
+ el('jump').innerHTML=checked.size===tests.length?tests.map((t,i)=>i<20&&judge(i)==='正确'?'':'<button data-to="'+i+'">'+num(i+1)+'</button>').join(''):'';
+ el('grade').textContent=checked.size===tests.length?'收起全部解析':'核对整卷';
+}
+function showAnswerPair(label,i,answer,result,open){
+ label.className=open?'answer-pair':'';
+ if(!open){label.textContent='';return}
+ const mine=(S.inputs[i]||'').trim();
+ const format=value=>tests[i].opts?[...value].join('、'):value;
+ const state=!mine?'answer-empty':result==='正确'?'answer-ok':result==='请核对'?'answer-check':'answer-wrong';
+ label.innerHTML='<span>我的答案：<b class="'+state+'">'+(mine?esc(format(mine)):'未作答')+'</b></span> '+
+                 '<span>正确答案：<b class="answer-ok">'+esc(format(answer))+'</b></span>';
+}
+function toggleSol(i,open){
+ checked[open?'add':'delete'](i);
+ const q=el('q'+i);show(q.querySelector('.sol'),open);
+ q.querySelector('[data-answer]').textContent=open?'收起解析':'核对答案';
+ const label=q.querySelector('.reviewline>span'),v=judge(i);
+ if(tests[i].type===0){
+  showAnswerPair(label,i,tests[i].ans.split('|')[0],v,open);
+  return;
+ }
+ if(!tests[i].opts){
+  label.textContent=open?v:'';label.className=open?(v==='正确'?'right':'wrong'):'';
+  return;
+ }
+ const answer=tests[i].ans;
+ showAnswerPair(label,i,answer,v,open);
+ q.querySelectorAll('.opts input').forEach(input=>{
+  const option=input.closest('label'),correct=answer.includes(input.value);
+  option.classList.toggle('option-correct',open&&correct);
+  option.classList.toggle('option-wrong',open&&!correct&&input.checked);
+ });
+}
+function recordAnswer(i,value){
+ if(value)S.inputs[i]=value;else delete S.inputs[i];
+ save();if(checked.has(i))toggleSol(i,false);paperNav();
+}
+el('paper').oninput=e=>{
+ const field=e.target,q=field.closest('.question');if(!q)return;
+ const i=+q.dataset.i;
+ recordAnswer(i,field.value);
+};
+el('paper').onkeydown=e=>{
+ if(e.target.type==='radio'&&e.key===' '){
+  e.preventDefault();if(!e.repeat)e.target.click();
+ }
+};
+el('paper').onclick=e=>{
+ // 单选框重复点击时不会触发 input，用上一次保存的答案判断是否取消。
+ if(e.target.type==='radio'){
+  const i=+e.target.closest('.question').dataset.i;
+  if(S.inputs[i]===e.target.value){e.target.checked=false;recordAnswer(i,'')}
+  return;
+ }
+ const r=e.target.closest('[data-revise]');
+ if(r){const t=tests[+r.dataset.revise];chapter=t.item.ch;level=0;marked=todo=recall=false;tag='全部';el('search').value='';opening.clear();opening.add(t.item.id);renderList();location.hash='list';setTimeout(()=>{const c=document.querySelector('.card[data-id="'+t.item.id+'"]');if(c)c.scrollIntoView({block:'center'})},60);return}
+ const b=e.target.closest('[data-answer]');
+ if(b){const i=+b.dataset.answer;toggleSol(i,!checked.has(i));paperNav()}
+};
+el('paperNav').onclick=e=>{const b=e.target.closest('[data-sec]');if(b)el('p'+b.dataset.sec).scrollIntoView()};
+el('jump').onclick=e=>{if(e.target.dataset.to!=null)el('q'+e.target.dataset.to).scrollIntoView()};
+el('grade').onclick=()=>{
+ const v=checked.size<tests.length;
+ tests.forEach((t,i)=>toggleSol(i,v));
+ paperNav();
+ if(v){const first=tests.findIndex((t,i)=>judge(i)!=='正确');if(first>-1)el('q'+first).scrollIntoView()}
+};
+el('clear').onclick=()=>{if(confirm('清空本卷答案和计时？清单中的进度和星标会保留。')){S.inputs={};checked.clear();S.timer={left:5400,until:0};save();renderExam()}};
+function tick(){
+ const t=S.timer,n=t.until?Math.max(0,Math.ceil((t.until-Date.now())/1000)):t.left;
+ if(t.until&&!n){t.left=t.until=0;save()}
+ el('clock').textContent=n?num(Math.floor(n/60))+':'+num(n%60):'时间到';
+ el('start').textContent=t.until?'暂停计时':n===5400?'开始计时':n?'继续计时':'再来一次';
+}
+el('start').onclick=()=>{const t=S.timer;if(t.until){t.left=Math.max(0,Math.ceil((t.until-Date.now())/1000));t.until=0}else{if(!t.left)t.left=5400;t.until=Date.now()+1000*t.left}save();tick()};
+el('resetTimer').onclick=()=>{S.timer={left:5400,until:0};save();tick()};
+setInterval(tick,1000);
+/* ================= 图解演算 ================= */
+let lab=0;
+const labs=['算力与带宽','点积 lane','访存顺序','模式与异常'];
+function perfLab(){
+ el('demo').innerHTML='<div class="eyebrow">L01 性能计算</div><h2>算力与带宽，代进去就有答案</h2><p class="subcap">左边算单核峰值，右边算内存带宽。改任一参数立刻重算，下面给出完整代入过程。</p><div class="calcgrid"><div class="pane"><h3>峰值算力</h3><div class="field"><span>主频 (GHz)</span><input id="p_f" type="number" step="0.1" value="2.2"></div><div class="field"><span>每周期 FMA 条数</span><input id="p_i" type="number" step="1" value="2"></div><div class="field"><span>数据位宽</span><select id="p_w"><option value="32">FP32（32 位）</option><option value="16">FP16（16 位）</option><option value="64">FP64（64 位）</option><option value="8">INT8（8 位）</option></select></div><div class="field"><span>FLOP / FMA</span><input id="p_o" type="number" step="1" value="2"></div><div class="formula" id="p_fm"></div><div class="big" id="p_out"></div></div><div class="pane"><h3>内存带宽</h3><div class="field"><span>等效频率 (MT/s)</span><input id="b_f" type="number" step="100" value="1333"></div><div class="field"><span>位宽 (bit)</span><input id="b_w" type="number" step="8" value="64"></div><div class="field"><span>通道数</span><input id="b_c" type="number" step="1" value="4"></div><div class="formula" id="b_fm"></div><div class="big" id="b_out"></div></div></div><div class="summary"><strong>两个 41.6 是巧合，口径还要对齐</strong><p>2.6 GHz 那台机器算力 41.6 GFLOPS。带宽 1333×8×4 严格算是 42.7 GB/s，老师口述时把频率取整成 1300，才得到 41.6 GB/s。数值撞了，单位也不同，卷子上别写混；考试按题目给的数套公式，别硬背 41.6。</p></div>';
+ const run=()=>{
+  const f=+el('p_f').value||0,i=+el('p_i').value||0,w=+el('p_w').value,o=+el('p_o').value||0;
+  const lane=128/w,g=f*1e9*i*lane*o/1e9;
+  el('p_fm').innerHTML='lane = 128 ÷ '+w+' = '+lane+'<br>峰值 = '+f+' × 10⁹ × '+i+' × '+lane+' × '+o+' = <b>'+(f*i*lane*o).toFixed(2)+'×10⁹</b> FLOP/s';
+  el('p_out').innerHTML=(g>=0.1?g.toFixed(1):g.toFixed(3))+' GFLOPS<small>单核峰值</small>';
+  const bf=+el('b_f').value||0,bw=+el('b_w').value||64,bc=+el('b_c').value||1;
+  const one=bf*(bw/8)/1000,tot=one*bc;
+  el('b_fm').innerHTML='单条 = '+bf+' × ('+bw+'÷8) = '+bf+' × '+(bw/8)+' = '+one.toFixed(1)+' GB/s<br>总带宽 = '+one.toFixed(1)+' × '+bc+' = <b>'+tot.toFixed(1)+'</b> GB/s';
+  el('b_out').innerHTML=tot.toFixed(1)+' GB/s<small>'+bc+' 通道</small>';
+ };
+ ['p_f','p_i','p_w','p_o','b_f','b_w','b_c'].forEach(k=>{el(k).oninput=run;el(k).onchange=run});
+ run();
+}
+function dotLab(){
+ el('demo').innerHTML='<div class="eyebrow">L02 向量化点积</div><h2>4 个 lane 各自累加了谁</h2><p class="subcap">默认 a[i] = b[i] = i+1。拖动进度，看每组的 4 个乘积进了哪个 lane，最后怎么横加。</p><div class="field" style="max-width:280px"><span>元素个数 N</span><input id="d_n" type="number" value="8" min="4" max="16"></div><div id="d_viz"></div><div class="stepper"><button class="btn" id="d_prev">← 上一步</button><input id="d_step" type="range" min="0" max="1" value="0"><span id="d_at"></span><button class="btn primary" id="d_next">下一步 →</button></div>';
+ let step=0;
+ function draw(){
+  const n=Math.max(4,Math.min(16,+el('d_n').value||8));
+  const g=Math.floor(n/4),tail=n%4,total=g+(tail?1:0);
+  step=Math.min(step,total);
+  el('d_step').max=total;el('d_step').value=step;
+  const av=[],bv=[];for(let x=0;x<n;x++){av.push(x+1);bv.push(x+1)}
+  const sum=[0,0,0,0];
+  for(let t=0;t<Math.min(step,g);t++)for(let j=0;j<4;j++)sum[j]+=av[4*t+j]*bv[4*t+j];
+  const done=step>=total;
+  let tailSum=0;
+  if(done)for(let x=g*4;x<n;x++)tailSum+=av[x]*bv[x];
+  const horiz=sum[0]+sum[1]+sum[2]+sum[3],fin=horiz+tailSum;
+  let vec='';
+  if(step>0&&step<=g){
+   const b=4*(step-1);
+   vec='<div class="vec">'+[0,1,2,3].map(j=>'<i class="hit">a['+(b+j)+']='+av[b+j]+' × '+bv[b+j]+'</i>').join('')+'</div>';
+  }
+  el('d_viz').innerHTML='<div class="lanes">'+sum.map((v,j)=>'<div class="lane'+(step>0&&step<=g&&step-1>=0?'':'')+'"><small>lane '+j+'（下标 ≡ '+j+' mod 4）</small><b>'+v+'</b><small>部分和</small></div>').join('')+'</div>'+vec+'<div class="formula" style="font:13px/1.9 Consolas,monospace;color:#4a6a63">'+(step===0?'sum = {0,0,0,0}，还没开始':step<=g?'第 '+step+' 组：下标 '+(4*(step-1))+'–'+(4*(step-1)+3)+' 的乘积按 lane 累加':'循环结束，4 个 lane 是部分和')+'</div><div class="summary"><strong>'+(done?'result = '+fin:'已处理 '+Math.min(step,g)+' / '+g+' 组')+'</strong><p>'+(done?(tail?'横加 4 个 lane 得 '+horiz+'，再用标量补最后 '+tail+' 个（下标 '+(g*4)+'–'+(n-1)+'），共 '+fin+'。':'N 能被 4 整除，4 个 lane 横加 '+horiz+' 就是最终结果。'):'4 个 lane 在循环中始终不合并，点 FMA 只是逐 lane 累加。')+'</p></div>';
+  el('d_at').textContent=step+' / '+total;
+  el('d_prev').disabled=step===0;el('d_next').textContent=step===total?'重新演算':'下一步 →';
+ }
+ el('d_prev').onclick=()=>{step=Math.max(0,step-1);draw()};
+ el('d_next').onclick=()=>{const n=Math.max(4,Math.min(16,+el('d_n').value||8)),total=Math.floor(n/4)+(n%4?1:0);step=step===total?0:step+1;draw()};
+ el('d_step').oninput=e=>{step=+e.target.value;draw()};
+ el('d_n').oninput=()=>{step=0;draw()};
+ draw();
+}
+function memLab(){
+ el('demo').innerHTML='<div class="eyebrow">L04 访存顺序</div><h2>ijk 跳着走，ikj 顺着走</h2><p class="subcap">固定 i = 0，只比较最内层这一遍循环。4×4 矩阵，lda = ldb = ldc = 4，格子里是元素下标。拖动进度看高亮怎么移动。</p><div class="group" id="m_mode" style="margin-bottom:6px"><button data-m="0" class="on">ijk（k 在内层）</button><button data-m="1">ikj（j 在内层）</button></div><div id="m_viz"></div><div class="stepper"><button class="btn" id="m_prev">← 上一步</button><input id="m_step" type="range" min="0" max="3" value="0"><span id="m_at"></span><button class="btn primary" id="m_next">下一步 →</button></div>';
+ let mode=0,step=0;
+ const cell=(m,r,c,cls)=>'<div class="mcell '+(cls||'')+'">'+m[r][c]+'</div>';
+ const grid=(name,m,hi)=>{
+  let s='<div><div class="matname">'+name+'</div><div class="mgrid" style="grid-template-columns:repeat(4,38px)">';
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++)s+=cell(m,r,c,hi(r,c));
+  return s+'</div></div>';
+ };
+ function draw(){
+  el('m_step').value=step;el('m_at').textContent=(step+1)+' / 4';
+  const mk=()=>[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  const A=mk(),B=mk(),C=mk();
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){A[r][c]='a'+r+c;B[r][c]='b'+r+c;C[r][c]='c'+r+c}
+  let note='',stat='';
+  if(mode===0){
+   el('m_viz').innerHTML='<div class="matwrap">'+grid('A  （沿行 +1）',A,(r,c)=>r===0&&c===step?'hi':'')+grid('B  （跨行 +4）',B,(r,c)=>c===0&&r===step?'hi2':'')+grid('C  （不动）',C,()=>'')+'</div>';
+   note='第 '+(step+1)+' 步：访问 <b>A[0]['+step+']</b>，地址 +1 沿行；访问 <b>B['+step+'][0]</b>，地址 +4 <b>跨了一整行</b>。每条 64 B 的 cache line 只用到 1 个 float。';
+   stat='跨行次数：<b>4 / 4</b>　每条 line 利用率 1/16　实测 0.23 GFLOPS';
+  }else{
+   el('m_viz').innerHTML='<div class="matwrap">'+grid('A  （取成标量 a）',A,()=>'')+grid('B  （沿行 +1）',B,(r,c)=>r===0&&c===step?'hi2':'')+grid('C  （沿行 +1）',C,(r,c)=>r===0&&c===step?'hi':'')+'</div>';
+   note='第 '+(step+1)+' 步：a = A[0]['+step+'] 只取一次放寄存器；访问 <b>B[0]['+step+']</b> 和 <b>C[0]['+step+']</b>，地址都 +1，<b>全程连续</b>。一条 line 里 16 个数全部用上。';
+   stat='跨行次数：<b>0 / 4</b>　每条 line 利用率 接近 100%　实测 7.81 GFLOPS（×33.6）';
+  }
+  el('m_viz').innerHTML+= '<div class="summary" style="margin-top:14px"><strong>'+(mode===0?'跳着走 → 每步 miss':'顺着走 → 一条 line 用满')+'</strong><p>'+note+'</p><p style="margin-top:6px">'+stat+'</p></div>';
+ }
+ el('m_mode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=+b.dataset.m;step=0;[...el('m_mode').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+ el('m_prev').onclick=()=>{step=Math.max(0,step-1);draw()};
+ el('m_next').onclick=()=>{step=step===3?0:step+1;draw()};
+ el('m_step').oninput=e=>{step=+e.target.value;draw()};
+ draw();
+}
+function excLab(){
+ const modes=[['usr','10000','用户','非特权','正常程序执行。不能直接切换到其它模式。'],['sys','11111','系统','特权','跑操作系统特权任务，与 usr 共用同一组寄存器。'],['fiq','10001','快中断','特权 · 异常','FIQ 响应时进入，独享 R8–R12 和 R13/R14。'],['irq','10010','中断','特权 · 异常','IRQ 响应时进入，通用中断处理。'],['svc','10011','管理','特权 · 异常','复位和 SWI 响应时进入，操作系统的保护模式。'],['abt','10111','中止','特权 · 异常','存储器访问失败时进入，支持虚拟内存/保护。'],['und','11011','未定义','特权 · 异常','执行了无法识别的指令时进入。']];
+ const exc=[['复位','0x00000000','svc','——','1','上电或按复位键'],['数据中止','0x00000010','abt','SUBS PC, R14_abt, #8','2','数据访问失败，要重试那条指令'],['FIQ','0x0000001C','fiq','SUBS PC, R14_fiq, #4','3','nFIQ 引脚，快速响应'],['IRQ','0x00000018','irq','SUBS PC, R14_irq, #4','4','nIRQ 引脚，通用中断'],['预取中止','0x0000000C','abt','SUBS PC, R14_abt, #4','5','取指时访问存储器失败'],['未定义指令','0x00000004','und','MOVS PC, R14_und','6','无法识别的指令'],['SWI','0x00000008','svc','MOVS PC, R14_svc','7','软件中断，进管理模式']];
+ el('demo').innerHTML='<div class="eyebrow">L06 体系结构</div><h2>七种模式与七种异常，点着背</h2><p class="subcap">左边点模式看 M 编码和特权级别；右边点异常看向量地址和返回指令。0x14 那一格是空的。</p><div class="calcgrid"><div class="pane"><h3>七种工作模式</h3><div id="md_btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+modes.map((m,i)=>'<button class="btn" data-mi="'+i+'" style="padding:5px 10px;font-size:13px">'+m[0]+'</button>').join('')+'</div><div id="md_out"></div></div><div class="pane"><h3>七种异常</h3><div id="ex_btns" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+exc.map((x,i)=>'<button class="btn" data-ei="'+i+'" style="padding:5px 8px;font-size:12.5px">'+x[0]+'</button>').join('')+'</div><div id="ex_out"></div></div></div><div class="summary"><strong>两个必记的空档</strong><p>向量表里 0x14 没有对应异常，IRQ 直接排到 0x18；七种模式里 sys 不是异常模式，它只能由程序切换进入。</p></div>';
+ const showM=i=>{const m=modes[i];el('md_out').innerHTML='<div class="big" style="font-size:22px">'+m[0]+'<small>'+m[2]+'模式</small></div><div class="formula">M[4:0] = <b>'+m[1]+'</b><br>属性：'+m[3]+'<br>'+m[4]+'</div>'};
+ const showE=i=>{const x=exc[i];el('ex_out').innerHTML='<div class="big" style="font-size:19px">'+x[1]+'<small>'+x[0]+'</small></div><div class="formula">进入模式：<b>'+x[2]+'</b><br>返回指令：<b>'+x[3]+'</b><br>优先级：'+x[4]+'（1 最高）<br>'+x[5]+'</div>'};
+ el('md_btns').onclick=e=>{const b=e.target.closest('[data-mi]');if(b)showM(+b.dataset.mi)};
+ el('ex_btns').onclick=e=>{const b=e.target.closest('[data-ei]');if(b)showE(+b.dataset.ei)};
+ showM(0);showE(0);
+}
+function renderLab(){
+ el('labnav').innerHTML=labs.map((n,i)=>'<button class="'+(i===lab?'on':'')+'" aria-pressed="'+(i===lab)+'" data-d="'+i+'">'+n+'</button>').join('');
+ [perfLab,dotLab,memLab,excLab][lab]();
+}
+el('labnav').onclick=e=>{const b=e.target.closest('[data-d]');if(b){lab=+b.dataset.d;renderLab()}};
+/* ================= 打印与路由 ================= */
+const covers={
+ list:['EMBEDDED  /  FINAL','嵌入式期末知识清单','先看结论，点开标题做例题。勾选已会的内容，把没把握的加星。','<span><b>6</b>章必考</span><span><b>'+data.filter(r=>r.level===1).length+'</b>个得分要点</span><span>冷门内容已砍</span>'],
+ lab:['EMBEDDED  /  INTERACTIVE','图解演算','算力、带宽、lane、访存顺序，动手拖一遍比背公式牢。','<span>1 KiB = 1024 B</span><span>cache line 64 B</span><span>128 位 = 4 × f32</span>'],
+ exam:['EMBEDDED  /  PRACTICE','题目预测','按课堂划的重点自拟，供练手。不代表实际考题或分值。','<span><b>90</b>分钟</span><span>填空 <b>12</b></span><span>选择 <b>8</b></span><span>简答 <b>3</b></span><span>计算 <b>5</b>']
+};
+function route(){
+ view=['exam','lab'].includes(location.hash.slice(1))?location.hash.slice(1):'list';
+ ['kicker','heading','intro','meta'].forEach((k,i)=>el(k).innerHTML=covers[view][i]);
+ $$('#nav a').forEach(a=>{const on=a.hash==='#'+view;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ Object.keys(covers).forEach(k=>show(el(k+'Panel'),k===view));
+ if(view==='lab')renderLab();
+ if(view==='exam')renderExam();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{if(a.hash==='#'+view)window.scrollTo(0,0)}));
+document.querySelector('.backtop').onclick=()=>window.scrollTo(0,0);
+addEventListener('scroll',()=>{document.querySelector('.backtop').hidden=scrollY<650},{passive:true});
+const first=data.find(r=>r.ch===chapter&&(!level||r.level===1));if(first)opening.add(first.id);
+renderList();route();
+</script></body></html>

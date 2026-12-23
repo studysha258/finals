@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大三上期末知识清单 · StudySha</title>
+<meta name="description" content="操作系统、数据库系统、机器学习、嵌入式系统、生物信息学与马原。按课程查看复习要点，练习自测题，记录掌握进度。">
+<meta name="theme-color" content="#f7f8f4">
+<link rel="canonical" href="https://studysha258.github.io/finals/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23086553'/%3E%3Cpath d='M7 9Q12 8 15 11V24Q11 21 7 22M25 9Q20 8 17 11V24Q21 21 25 22' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f2a;--sub:#536963;--green:#086550;--rule:#dce5de;--ground:#f7f8f4;font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--ground);font-synthesis:weight}
+body,h1,h2,p{margin:0}button,input{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0d8264;outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1104px,89%);margin:auto}
+header{border-bottom:1px solid var(--rule);background:#fcfdfaf2}
+.bar,.logo,.share,.summary,.detail,footer,.note,.repo,.copy{display:flex;align-items:center}
+.bar,footer,.detail{justify-content:space-between}
+.bar{height:74px}
+.logo{gap:10px;font:730 23px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.8px;color:#10483e}
+.logo svg{width:36px;height:36px;stroke:none}
+.share{gap:8px;padding:9px 16px;border-radius:10px;border:1px solid #c6d8cf;color:#125b4c;background:#fff;font-size:14px;font-weight:600;line-height:20px;transition:background .15s}
+.share svg,.note svg{width:18px;height:18px}
+.share:hover,.close:hover{background:#eaf3ed}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:258px;padding:38px 0 41px}
+.copyhead{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5;color:var(--green);font-weight:650;letter-spacing:1px}
+.eyebrow:before{content:"";height:3px;width:26px;border-radius:2px;background:currentColor}
+h1{font-size:clamp(40px,4.2vw,56px);line-height:1.32;letter-spacing:.005em;font-weight:790;margin:12px 0 19px}
+h1 span{position:relative;display:inline-block;color:#086653}
+h1 span svg{position:absolute;z-index:-1;width:103%;bottom:-3px;left:0;stroke:none;fill:#f1c45a}
+.summary{font-size:15px;color:var(--sub);line-height:24px;gap:16px;font-variant-numeric:tabular-nums}
+.summary b{font:680 19px/24px "Segoe UI",Arial,sans-serif;color:var(--ink);margin-right:1px}
+.summary i{width:1px;height:13px;background:#becac3}
+.hero-art{width:40%;max-width:424px;height:100%;position:absolute;z-index:0;right:1.7%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hero-art:before{content:"";position:absolute;inset:0 -9% 0 -9%;z-index:-1;background-image:radial-gradient(#bbcfc6 1.05px,transparent 1.15px);background-size:16px 16px;mask-image:radial-gradient(ellipse,black 18%,transparent 72%)}
+.hero-art img{height:94%;width:100%;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.course{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr auto;align-items:center;column-gap:15px;border:1px solid #dce4de;border-radius:19px;padding:24px 25px 19px;background:white;box-shadow:0 3px 5px #1e3c2904,0 6px 18px #1e3c2903;transition:transform .18s,border .18s,box-shadow .18s}
+.os{--accent:#08705b;--tint:#dff5ed}
+.db{--accent:#345fba;--tint:#e6eeff}
+.ml{--accent:#7352b2;--tint:#f0eafd}
+.embedded{--accent:#a85b13;--tint:#fff0d8}
+.bio{--accent:#087791;--tint:#dff4fa}
+.marx{--accent:#aa4640;--tint:#fce9e6}
+.symbol{display:grid;place-items:center;background:var(--tint);color:var(--accent);border-radius:14px;width:51px;height:51px}
+.symbol svg{width:31px;height:31px;stroke-width:1.9}
+h2{font-size:23px;line-height:1.4;letter-spacing:-.02em;font-weight:700}
+.arrow{width:23px;height:23px;color:#758780;transition:color .16s,transform .16s}
+.course p,.detail{grid-column:1/-1}
+.course p{font-size:15px;color:var(--sub);line-height:1.6;margin:17px 0 20px}
+.detail{font-size:13px;color:#64766f;border-top:1px solid #eaf0eb;padding-top:15px;font-variant-numeric:tabular-nums;line-height:20px}
+.amount{color:#435c54;font-weight:550;display:inline-flex;align-items:center;gap:7px}
+.amount:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.started .amount{color:var(--accent)}
+@media(hover:hover){
+.course:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 50%,white);box-shadow:0 10px 25px #193f3110}
+.course:hover .arrow{transform:translateX(3px);color:var(--accent)}
+}
+.course:active{transform:scale(.985)}
+footer{font-size:13px;color:#62756e;padding:25px 2px 32px;gap:14px}
+.note,.repo{gap:7px}
+.repo{font-weight:600;flex:none}
+.repo:hover{color:var(--green);text-decoration:underline}
+.repo svg{height:15px;width:15px}
+dialog{width:min(368px,90vw);padding:28px 26px 25px;border:1px solid var(--rule);border-radius:22px;box-shadow:0 12px 90px #08221930;text-align:center;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0a221f70;backdrop-filter:blur(3px)}
+dialog h2{font-size:21px}
+dialog img{display:block;width:min(215px,86%);height:auto;margin:10px auto 0}
+dialog p{line-height:1.6;font-size:14px;color:var(--sub)}
+dialog input{padding:10px 5px;background:#f3f6f3;border-radius:8px;font-size:13px;text-align:center;border:0;width:100%;margin:17px 0 10px}
+.close{position:absolute;top:16px;right:16px;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;color:var(--sub)}
+.close svg{width:19px;height:19px}
+.copy{width:100%;padding:12px;gap:8px;justify-content:center;background:var(--green);color:#fff;font-size:15px;font-weight:600;border-radius:10px}
+.copy svg{width:18px;height:18px}
+.copy:hover{background:#094f40}
+@media(min-width:1000px) and (max-height:815px){
+.bar{height:64px}.hero{min-height:222px;padding:31px 0 34px}.course{padding:21px 23px 16px}.course p{margin:13px 0 16px}.detail{padding-top:13px}footer{padding:20px 2px}
+}
+@media(max-width:1120px){
+.wrap{width:92%}.grid{gap:16px}.course{padding-inline:20px;column-gap:12px}.course p{font-size:14px}h2{font-size:21px}.hero{min-height:225px}.hero-art{right:1%}
+}
+@media(max-width:960px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:214px}.hero-art{right:0;width:37%}.summary{font-size:14px;gap:12px}.course p{margin:15px 0 17px}.bar{height:65px}
+}
+@media(max-width:730px){
+.hero{min-height:186px;padding:27px 0 31px}.hero-art{width:33%;right:0}h1{font-size:34px;margin:9px 0 14px}.summary{font-size:13px;gap:9px}.summary b{font-size:16px}.eyebrow{font-size:13px}.symbol{width:44px;height:44px;border-radius:12px}.symbol svg{height:27px;width:27px}.course{padding:18px 16px 14px}.course p{font-size:13px}.grid{gap:12px}.detail{font-size:12px;padding-top:12px}
+}
+@media(max-width:600px){
+.wrap{width:91%}.bar{height:58px}.logo{font-size:20px;gap:8px}.logo svg{width:31px;height:31px}.share{font-size:13px;gap:6px;padding:7px 11px}.share svg{width:16px;height:16px}
+.hero{min-height:0;padding:24px 2px 23px}.eyebrow{letter-spacing:.5px}.eyebrow:before{width:18px}
+h1{font-size:clamp(27px,8.4vw,36px);margin:7px 0 12px}.hero-art{display:none}.summary{font-size:13px;gap:11px;line-height:20px}
+.grid{grid-template-columns:1fr;gap:10px}.course{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:4px 15px;padding:15px 16px;border-radius:15px}.symbol,.arrow{grid-row:1/3}.symbol{width:46px;height:46px}.arrow{grid-column:3;width:21px;height:21px}.course p{display:none}h2{font-size:19px}.detail{grid-column:2;padding:0;border:0;justify-content:flex-start;gap:10px;line-height:18px;font-size:12px}.amount{font-weight:400;color:inherit}.amount:before{display:none}.detail time:before{content:"·";margin-right:10px}
+footer{padding:19px 0 23px;font-size:12px;gap:6px}.note,.repo{gap:4px}.note svg{width:15px;height:15px}.repo svg{width:13px;height:13px}
+}
+@media(max-width:360px){.wrap{width:92.5%}.course{column-gap:11px;padding-inline:12px}.summary{font-size:12px;gap:8px}.detail{gap:6px}.detail time:before{margin-right:6px}.note svg{display:none}.repo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<g id="i-os"><rect x="3.5" y="5" width="25" height="18" rx="3"/><path d="M12 27h8m-4-4v4M9 11l3.2 3L9 17m7 0h5"/></g>
+<g id="i-db"><ellipse cx="16" cy="7.5" rx="10" ry="4"/><path d="M6 7.5v17c0 2.2 4.5 4 10 4s10-1.8 10-4v-17M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/><path d="M10 14.5h.1M10 23h.1" stroke-width="2.3"/></g>
+<g id="i-ml"><path d="m8 10 6-3m-6 5 6 4m-6 5 6-4m-6 6 6 3m4-19 6 7m-6 2h5m-5 9 6-7M16 9v4m0 6v4"/><g fill="white"><circle cx="6" cy="11" r="2.6"/><circle cx="6" cy="22" r="2.6"/><circle cx="16" cy="6" r="2.6"/><circle cx="16" cy="16" r="2.6"/><circle cx="16" cy="26" r="2.6"/><circle cx="26" cy="16" r="2.8"/></g></g>
+<g id="i-embedded"><rect x="6.5" y="6.5" width="19" height="19" rx="3"/><rect x="11.5" y="11.5" width="9" height="9" rx="1.4"/><path d="M11 3v3m5-3v3m5-3v3M11 26v3m5-3v3m5-3v3M3 11h3m-3 5h3m-3 5h3m20-10h3m-3 5h3m-3 5h3"/></g>
+<g id="i-bio"><g transform="rotate(38 16 16)"><path d="M8 2c0 7 2 11 8 14s8 7 8 14M24 2c0 7-2 11-8 14s-8 7-8 14M8.5 6h15M11 11h10m-10 10h10M8.5 26h15"/></g></g>
+<g id="i-marx"><path d="M3.5 6.5c5-1.3 9.1-.2 12.5 2.5 3.4-2.7 7.5-3.8 12.5-2.5v19c-5-1.3-9.1-.2-12.5 2.2-3.4-2.4-7.5-3.5-12.5-2.2zM16 9v18M8 12c1.6 0 3.1.4 4.3 1.2M8 17c1.6 0 3.1.4 4.3 1.2M24 12c-1.6 0-3.1.4-4.3 1.2M24 17c-1.6 0-3.1.4-4.3 1.2"/></g>
+<g id="i-next"><path d="M4 12h15m-6-6 6 6-6 6"/></g>
+</defs></svg>
+<header><div class="wrap bar">
+<div class="logo">
+<svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#086550"/><path fill="#b5e9ca" d="M7 10c5 0 9 1 12 4v17q-5-4-12-4Z"/><path fill="#fff" d="M33 10q-7 0-12 4v17q5-4 12-4Z"/><path fill="#f4c858" d="M26 9.5l3.8-.9V19l-1.9-1.2L26 20Z"/></svg>
+StudySha</div>
+<button class="share" type="button" aria-haspopup="dialog" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.6 10.6 7.8-4.2m-7.8 7 7.8 4.2"/></svg>分享主页</button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="copyhead">
+      <p class="eyebrow">2026 秋季学期</p>
+      <h1>大三上期末<span>知识清单<svg viewBox="0 0 230 15" aria-hidden="true" preserveAspectRatio="none"><path d="M3 8Q99 -6 226 5q6 2 0 4L184 8q-79 0-165 6Q-5 17 3 8Z"/></svg></span></h1>
+      <div class="summary"><span><b>6</b> 门课程</span><i></i><span><b>422</b> 个知识点</span><i></i><span>最近更新 2026.12.19</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img alt="" width="420" height="246" src="books.svg"></div>
+  </div>
+  <nav aria-label="课程清单" class="grid">
+<a class="course os" data-course="os" href="os.html?v=bf2dfb258dee">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-os"/></svg></span>
+  <h2>操作系统</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>虚拟内存 · 线程同步 · 文件系统</p>
+  <div class="detail"><span class="amount">77 个知识点</span><time datetime="2026-12-17">12 月 17 日更新</time></div>
+</a>
+<a class="course db" data-course="db" href="db.html?v=e80ecde7fcf4">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-db"/></svg></span>
+  <h2>数据库系统</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>关系代数 · SQL · 数据库设计</p>
+  <div class="detail"><span class="amount">80 个知识点</span><time datetime="2026-12-19">12 月 19 日更新</time></div>
+</a>
+<a class="course ml" data-course="ml" href="ml.html?v=10bda190fc8f">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-ml"/></svg></span>
+  <h2>机器学习</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>参数估计 · 模型优化 · 强化学习</p>
+  <div class="detail"><span class="amount">66 个知识点</span><time datetime="2026-12-15">12 月 15 日更新</time></div>
+</a>
+<a class="course embedded" data-course="embedded" href="embedded.html?v=c53f540bbbee">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-embedded"/></svg></span>
+  <h2>嵌入式系统</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>ARM · NEON 向量化 · 矩阵乘法</p>
+  <div class="detail"><span class="amount">33 个知识点</span><time datetime="2026-12-14">12 月 14 日更新</time></div>
+</a>
+<a class="course bio" data-course="bio" href="bio.html?v=c6d0d3e0572f">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-bio"/></svg></span>
+  <h2>生物信息学</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>功能注释 · 通路分析 · 多组学</p>
+  <div class="detail"><span class="amount">95 个知识点</span><time datetime="2026-12-14">12 月 14 日更新</time></div>
+</a>
+<a class="course marx" data-course="marx" href="marx.html?v=d47a3ba447ad">
+  <span class="symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-marx"/></svg></span>
+  <h2>马原</h2>
+  <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg>
+  <p>哲学 · 政治经济学 · 科学社会主义</p>
+  <div class="detail"><span class="amount">71 个知识点</span><time datetime="2026-12-17">12 月 17 日更新</time></div>
+</a>
+  </nav>
+</main>
+<footer class="wrap">
+  <p class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>掌握记录仅保存在当前浏览器</p>
+  <a class="repo" href="https://github.com/studysha258/finals" target="_blank" rel="noopener">GitHub<span>仓库</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</footer>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <button class="close" aria-label="关闭" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <h2 id="shareTitle">分享复习主页</h2>
+  <img src="qr.png" loading="lazy" width="215" height="215" alt="大三上期末知识清单主页二维码">
+  <p>扫码或复制下方链接，打开六门课的清单。</p>
+  <input readonly id="url" aria-label="主页链接" value="https://studysha258.github.io/finals/">
+  <button type="button" class="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span aria-live="polite">复制链接</span></button>
+</dialog>
+<script>
+const info={"os":{"date":"2026-12-17","key":"suat.os.final.2026.v1","ids":["7-0","7-2","7-5","7-6","7-3","7-13","7-15","7-8","7-11","7-9","7-12","7-1","7-14","7-16","7-4","10-12","10-11","10-10","10-2","10-1","10-3","10-8","10-15","10-0","10-14","10-4","10-6","10-9","10-16","10-17","11-23","11-24","11-22","11-30","11-31","11-19","11-21","11-32","11-15","11-17","11-18","11-25","11-28","11-16","11-20","11-26","11-29","9-10","9-20","9-8","9-0","9-18","9-3","9-4","9-6","9-11","9-15","9-14","9-5","9-12","9-13","9-9","9-17","9-1","9-2","9-19","8-16","8-18","8-21","8-22","8-23","8-25","8-17","8-19","8-24","8-26","8-27"]},"db":{"date":"2026-12-19","key":"suat.db.final.2026.v1","ids":["1-0","1-1","1-2","1-3","1-4","1-5","1-6","2-0","2-1","2-2","2-3","2-4","2-5","2-6","2-7","2-8","2-9","2-10","3-0","3-1","3-2","3-3","3-4","3-5","3-6","3-7","3-8","3-9","3-10","3-11","3-12","4-0","4-1","4-2","4-3","4-4","5-0","5-1","5-2","5-3","5-4","6-0","6-1","6-2","6-3","6-4","6-5","6-6","6-7","6-8","6-9","6-10","6-11","6-12","6-13","7-0","7-1","7-2","7-3","7-4","7-5","7-6","7-7","7-8","8-0","8-1","8-2","8-3","8-4","8-5","8-6","9-0","9-1","9-2","9-3","9-4","9-5","9-6","9-7","9-8"]},"ml":{"date":"2026-12-15","key":"suat.ml.final.2026.v1","ids":["1a","1b","1c","1d","1e","2a","2b","2c","2d","2e","2f","2g","3a","3b","3c","3d","3e","3f","3g","3h","3i","3j","3k","3l","4a","4b","4c","4d","4e","4f","4g","5a","5b","5c","5d","5e","5f","5g","6a","6b","6c","6d","6e","7a","7b","7c","7d","7e","8a","8b","8c","8d","8i","8j","8e","8f","8g","8h","8k","9a","9b","9c","9d","9e","9g","9f"]},"embedded":{"date":"2026-12-14","key":"suat.embedded.final.2026.v1","ids":["d0","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14","d15","d16","d17","d18","d19","d20","d21","d22","d23","d24","d25","d26","d27","d28","d29","d30","d31","d32"]},"bio":{"date":"2026-12-14","key":"suat.bioinfo.final.2026.v2","ids":["1-0","1-1","1-2","1-3","1-4","1-5","1-6","1-7","1-8","1-9","1-10","1-11","2-0","2-1","2-2","2-3","2-4","2-5","2-6","2-7","2-8","2-9","2-10","2-11","2-12","2-13","3-0","3-1","3-2","3-3","3-4","3-5","3-6","3-7","3-8","3-9","3-10","3-11","3-12","3-13","4-0","4-1","4-2","4-3","4-4","4-5","4-6","4-7","4-8","4-9","4-10","4-11","4-12","4-13","4-14","4-15","4-16","4-17","4-18","4-19","4-20","4-21","4-22","4-23","4-24","4-25","4-26","4-27","4-28","5-0","5-1","5-2","5-3","5-4","5-5","5-6","5-7","5-8","5-9","5-10","5-11","5-12","5-13","5-14","6-0","6-1","6-2","6-3","6-4","6-5","6-6","6-7","6-8","6-9","6-10"]},"marx":{"date":"2026-12-17","key":"marx.final.2026.v1","ids":["0-0","0-1","0-2","0-3","1-0","1-1","1-2","1-3","1-4","1-5","1-6","1-7","1-8","1-9","1-10","1-11","1-12","1-13","2-0","2-1","2-2","2-3","2-4","2-5","2-6","2-7","2-8","2-9","2-10","2-11","3-0","3-1","3-2","3-3","3-5","3-6","3-7","3-8","3-9","3-10","3-11","4-1","4-2","4-3","4-4","4-5","4-6","4-7","4-9","4-10","4-11","4-12","4-13","4-14","5-0","5-1","5-2","5-3","5-4","5-5","6-0","6-1","6-2","6-3","6-4","6-5","7-0","7-1","7-2","7-3","7-4"]}};
+function refreshProgress(){
+  for (const tile of document.querySelectorAll('[data-course]')){
+    const {key,ids}=info[tile.dataset.course];
+    let n=0;
+    try{
+      const done=JSON.parse(localStorage.getItem(key)||'{}').done||{};
+      n=ids.filter(id=>done[id]===true).length;
+    }catch{}
+    tile.classList.toggle('started',n>0);
+    tile.querySelector('.amount').textContent=n?'已掌握 '+n+' / '+ids.length:ids.length+' 个知识点';
+  }
+}
+addEventListener('pageshow',refreshProgress);
+addEventListener('storage',refreshProgress);
+const dialog=document.querySelector('#shareBox');
+const address=dialog.querySelector('input');
+const label=dialog.querySelector('.copy span');
+document.querySelector('#share').onclick=()=>{
+  label.textContent='复制链接';
+  if(typeof dialog.showModal==='function')dialog.showModal();
+  else window.prompt('复制主页链接',address.value);
+};
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+};
+address.onclick=()=>address.select();
+dialog.querySelector('.copy').onclick=async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(address.value);ok=true}
+  catch{
+    address.focus();address.select();address.setSelectionRange(0,address.value.length);
+    try{ok=document.execCommand('copy')}catch{}
+  }
+  label.textContent=ok?'已复制主页链接':'请长按上方链接复制';
+};
+</script>
+</body>
+</html>

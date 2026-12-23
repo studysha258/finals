@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 246" fill="none">
+  <defs>
+    <pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+      <path d="M0 0v5" stroke="#0f4037" opacity=".18" stroke-width="1.4"/>
+    </pattern>
+    <path id="star" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11Z"/>
+  </defs>
+  <g stroke="#1a493e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 174q-26 8 3 15l137 35q14 4 28-1l106-43q19-7-5-12l-139-26Z" fill="#dce9dc" stroke="none"/>
+    <path d="M66 169q-34-11-20-26c7-8 21-6 17 2-5 11-30-3-24-24q3-12 13-18" stroke="#4b8170" stroke-width="1.9" stroke-dasharray="4 6"/>
+    <g fill="#f6c449">
+      <use href="#star" transform="translate(60 77) scale(1.14)"/>
+      <use href="#star" transform="translate(358 144) scale(.92)"/>
+      <use href="#star" transform="translate(86 52) scale(.54)"/>
+    </g>
+    <path d="M155 203l-6 11m-8-14-13 6m38 1v9M269 46l1-13m9 17 8-10" stroke="#458e79" stroke-width="2.7"/>
+    <!-- Forest-green textbook with an ochre ribbon -->
+    <path d="M88 139l97-36 143 33q5 1 3 6l-8 4-1 19 9 2q4 4-1 7l-93 38q-5 2-12 0L88 178q-9-2-9-19 0-16 9-20Z" fill="#155d51"/>
+    <path d="M85 146q-6 25 5 28l136 34q-6-20 3-34Z" fill="url(#stripe)" stroke="none"/>
+    <path d="M92 148l127 31M92 170l123 30" stroke="#78bba3" stroke-width="1.4"/>
+    <path d="M238 178l91-37q-4 14 0 27l-92 38q-6-13 1-28Z" fill="#fffdf2"/>
+    <path d="M238 185l79-32m-43 25 50-20m-85 40 27-11" stroke="#a0ae9b" stroke-width="1.3"/>
+    <path d="M259 176l18-7v29l-9-4-9 11Z" fill="#fdc452" stroke-width="1.9"/>
+    <path d="M90 138l93-36 146 34-96 39Z" fill="#2d7969"/>
+    <path d="M105 150l-1 23m7-21-1 23m94-1-1 23m7-21-1 23" stroke="#f0cf72" stroke-width="1.7"/>
+    <!-- Small yellow volume -->
+    <path d="M100 113l100-33 136 32q6 1 6 6l-7 4v16l7 1q4 4-2 6l-91 35-148-36q-9-3-9-16 0-11 8-15Z" fill="#f4bd50"/>
+    <path d="M104 116l141 34 94-36m-92 36q-9 15 0 29M110 120q-6 11 0 25m7-23q-6 15 0 25" stroke-width="2"/>
+    <path d="M253 153l87-34q-4 10 0 20l-87 34q-6-9 0-20Z" fill="#fffef1"/>
+    <path d="M255 160l73-29m-37 21 45-17" stroke="#b8a887" stroke-width="1.4"/>
+    <path d="M142 135l55 13m-51-6 39 9" stroke="#855c25" stroke-width="2.2"/>
+    <!-- Mint workbook -->
+    <path d="M89 79l99-44 134 32q8 2 3 7l-6 2-1 26 6 2q5 4-1 7l-93 43q-4 2-11 0L88 122q-10-2-10-22 0-15 11-21Z" fill="#4fb495"/>
+    <path d="M94 86q-9 16 0 34l125 30q-7-15 1-34Z" fill="url(#stripe)" stroke="none"/>
+    <path d="M231 121l92-46q-5 14-1 30l-92 43q-6-12 1-27Z" fill="#fffef5"/>
+    <path d="M237 126l80-39m-53 33 37-18m-67 40 79-38" stroke="#9aaea0" stroke-width="1.4"/>
+    <path d="M89 79l94-45q4-2 10-1l129 32q8 2 3 6l-99 48-139-34q-5-2 2-6Z" fill="#8bd8b8"/>
+    <path d="M104 87l98-51m20 84q-9 14-1 32" stroke-width="2"/>
+    <path d="M101 94q-6 10-1 24m7-23q-6 10-1 24m91-2q-6 11-1 24m7-22q-6 11-1 24" stroke="#edffde" stroke-width="1.8"/>
+    <path d="M132 105l43 11m-45-5 33 8" stroke="#235a4d"/>
+    <!-- Ruled checklist -->
+    <path d="M133 83l77-40 84 20-28 15-50 27Z" fill="#1d6554" opacity=".32" stroke="none"/>
+    <g transform="matrix(.89 .226 -.91 .459 208 39)">
+      <rect width="96" height="83" rx="4.5" fill="#fffdf6" stroke-width="2.7"/>
+      <path d="M12 13h48" stroke-width="3.4"/>
+      <path d="M12 25h11v10H12zm0 18h11v10H12zm0 18h11v10H12z" stroke-width="1.8"/>
+      <path d="m14 28 6 5 9-14m-15 28 6 4 9-14" stroke="#13805b" stroke-width="3.5"/>
+      <path d="M34 30h48M34 48h42M34 66h48" stroke="#71877e" stroke-width="2.5"/>
+    </g>
+    <!-- Pencil -->
+    <g transform="translate(365 32) rotate(32)">
+      <path d="M-9 0q0-5 5-5h8q5 0 5 5v96l-9 22-9-22Z" fill="#ffd466"/>
+      <path d="M-9 10h18V0q0-5-5-5h-8q-5 0-5 5Z" fill="#ee9985"/>
+      <path d="M-9 8h18v9H-9Z" fill="#d9eadf"/>
+      <path d="M4 18v77l5 1V18Z" fill="#e4a639" stroke="none"/>
+      <path d="M-3 18v75m6-75v75" stroke-width="1.45"/>
+      <path d="M-9 96l4-3 5 3 5-3 4 3-9 22Z" fill="#ffe6c3" stroke-width="1.9"/>
+      <path d="M-3 110h6l-3 8Z" fill="#1a493e"/>
+    </g>
+    <path d="M377 55q13 3 21-5m-22-6 4-8M82 194l21 5m196-2 24-10" stroke-width="2.3"/>
+  </g>
+</svg>

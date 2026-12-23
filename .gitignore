@@ -1,0 +1,25 @@
+# Only the site, its generator and documentation belong in this repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+!/tools/
+/docs/*
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/os.html
+!/docs/db.html
+!/docs/ml.html
+!/docs/embedded.html
+!/docs/bio.html
+!/docs/marx.html
+!/docs/books.svg
+!/docs/qr.png
+!/docs/ml-images/
+/docs/ml-images/*
+!/docs/ml-images/*.webp
+!/docs/ml-images/*.jpg
+/tools/*
+!/tools/build.py
+!/tools/home.html
