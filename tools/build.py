@@ -137,7 +137,8 @@ def build(folder):
         if not ids or len(ids)!=len(set(ids)) or any(not re.fullmatch(r'[-\w]+',i) for i in ids):
             raise ValueError(f"{slug} 请核对知识点编号")
         s = online_refs(slug, s, assets)
-        if slug == "embedded":
+        # Newer standalone pages already handle chapters outside the selected level.
+        if slug == "embedded" and "function rangeFor(" not in s:
             s = optional_chapters(s)
         page = re.sub(r"(?m)^[ \t]+$", "", add_home(s, name)).encode("utf-8")
         assets[slug+".html"] = page
